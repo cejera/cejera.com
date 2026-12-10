@@ -1,0 +1,94 @@
+{
+  "checks": [
+    "50 palavras únicas; exemplos pedidos preservados",
+    "Matriz original: oito pontos, Sol no topo e Tempo no centro",
+    "Gnose fixa em 300000ms e cadência Solar 4/2/4",
+    "Desenho, 4 formas, carimbos, rotação, desfazer/refazer e limpeza reversível",
+    "Fluxo completo, 5 minutos ativos simulados, pausa sem avanço, celebração nominal e limpeza dos dados",
+    "Oito destruições completas de papel, com imagens intermediárias distintas",
+    "Sem rolagem horizontal de 320 a 1500px, desenho móvel e desenho por teclado",
+    "Sem armazenamento persistente, solicitações externas ou erros de JavaScript/arquivos"
+  ],
+  "screenshots": [
+    "01-selecao-canetas.png",
+    "02-geracao-privada.png",
+    "03-simplificacao-pontilhada.png",
+    "04-simplificacao-quadriculada.png",
+    "05-simplificacao-lisa.png",
+    "06-gnose-papel-final.png",
+    "07-respiracao-solar.png",
+    "08-modo-live.png",
+    "09-escolha-destruicao.png",
+    "10-destruicao-fogo.png",
+    "11-feitico-concluido.png",
+    "final-vida.png",
+    "final-terra.png",
+    "final-agua.png",
+    "final-ar.png",
+    "final-energia.png",
+    "final-sol.png",
+    "final-tempo.png",
+    "12-mobile-papel.png",
+    "14-mobile-traco-real.png"
+  ],
+  "exports": [
+    {
+      "file": "Sigillum-1600x1600-paper.png",
+      "width": 1600,
+      "height": 1600,
+      "palette": "paper"
+    },
+    {
+      "file": "Sigillum-1600x1600-light.png",
+      "width": 1600,
+      "height": 1600,
+      "palette": "light"
+    },
+    {
+      "file": "Sigillum-1600x1600-dark.png",
+      "width": 1600,
+      "height": 1600,
+      "palette": "dark"
+    },
+    {
+      "file": "Sigillum-1920x1080-paper.png",
+      "width": 1920,
+      "height": 1080,
+      "palette": "paper"
+    },
+    {
+      "file": "Sigillum-1920x1080-light.png",
+      "width": 1920,
+      "height": 1080,
+      "palette": "light"
+    },
+    {
+      "file": "Sigillum-1920x1080-dark.png",
+      "width": 1920,
+      "height": 1080,
+      "palette": "dark"
+    },
+    {
+      "file": "Sigillum-1080x1920-paper.png",
+      "width": 1080,
+      "height": 1920,
+      "palette": "paper"
+    },
+    {
+      "file": "Sigillum-1080x1920-light.png",
+      "width": 1080,
+      "height": 1920,
+      "palette": "light"
+    },
+    {
+      "file": "Sigillum-1080x1920-dark.png",
+      "width": 1080,
+      "height": 1920,
+      "palette": "dark"
+    }
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "externalRequests": [],
+  "published": false
+}

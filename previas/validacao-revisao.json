@@ -1,0 +1,10 @@
+{
+  "checks": [
+    "Sete pontas periféricas e Tempo central: Sol/Luz no topo, Vida no ponto seguinte horário",
+    "Arraste real no cenário, reações dos seis itens, vela por clique sem mudar a cor no arraste e controles acessíveis",
+    "10s, 1min, 3min, 5min e 15min chegam ao final no tempo escolhido; pausa congela todos; seleção bloqueada durante a sessão",
+    "Galeria independente com oito efeitos selecionáveis e som opcional"
+  ],
+  "errors": [],
+  "published": false
+}

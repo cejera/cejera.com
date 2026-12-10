@@ -1,0 +1,13 @@
+{
+  "checks": [
+    "Intenções diferentes geram quadros idênticos durante redução privada e diferentes no modo público",
+    "HTML único abre por file:// sem buscar assets e exporta PNG sem canvas contaminado",
+    "Carimbo e traço livre por eventos reais de toque no celular",
+    "Nova sessão não reutiliza estado de desenho ou botão habilitado de uma sessão anterior"
+  ],
+  "errors": [],
+  "requests": [
+    "file:///C:/Users/alexa/Documents/Codex/2026-08-28/vo/output/Sigillum-Ritual-2026-12-10/SIGILLUM-Jogar-Revisado.html"
+  ],
+  "published": false
+}
