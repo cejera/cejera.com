@@ -1,6 +1,6 @@
 (function(){
   'use strict';
-  const G=window.RitualModel,$=id=>document.getElementById(id),scene=new window.RitualScene($('effect-screen')),audio=new window.RitualAudio(),paper=new window.RitualPaper(document.createElement('canvas'));
+  const G=window.RitualModel,$=id=>document.getElementById(id),scene=new window.RitualScene($('effect-screen')),audio=new window.RitualAudio(),paper=new window.RitualPaper(Object.assign(document.createElement('canvas'),{width:200,height:200}));
   let index=0,elapsed=0,previous=0,lastDraw=0,paused=false,ready=false,raf=0;
   const soft=matchMedia('(prefers-reduced-motion: reduce)').matches;$('effect-soft').checked=soft;
   function dummyPaper(){const ctx=paper.ink.getContext('2d');ctx.strokeStyle='#111';ctx.lineWidth=3;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(80,61);ctx.lineTo(122,123);ctx.lineTo(81,122);ctx.lineTo(120,76);ctx.stroke();ctx.beginPath();ctx.arc(100,94,16,0,Math.PI*2);ctx.stroke();ctx.drawImage(paper.runes[6],91,47,18,18);paper.word='ABRACADABRA';paper.compose('gnosis');scene.setPaper(paper.canvas);}

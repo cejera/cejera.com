@@ -1,0 +1,217 @@
+{
+  "version": "2026-12-11-altares",
+  "originalCommit": "c5a3ac5ea2649f3296e5c68cf79b79769d7ff1c2",
+  "published": false,
+  "files": [
+    {
+      "path": "aleteia/sigilo/ritual/assets/altar-controls.js",
+      "bytes": 6800,
+      "sha256": "f1e597688555923285087838ff3cc400b901e59491ec62fae831aa6977451b45"
+    },
+    {
+      "path": "aleteia/sigilo/ritual/assets/altar-surfaces.js",
+      "bytes": 7478,
+      "sha256": "9d81747f01bfc336ec210282dddbd2c8a09928a33e767b9e9c45078b46be0034"
+    },
+    {
+      "path": "aleteia/sigilo/ritual/assets/altar-workspace.js",
+      "bytes": 12105,
+      "sha256": "328e6d43877370d55ca6bb487aa3a0b3f78fff6c8c4449f54e5b5921e029e0cc"
+    },
+    {
+      "path": "aleteia/sigilo/ritual/assets/altares.css",
+      "bytes": 3928,
+      "sha256": "c3945e8b7565373ac5e6bdace2138e976f9976d358dfdc07dcae4f72c39e802e"
+    },
+    {
+      "path": "aleteia/sigilo/ritual/assets/audio.js",
+      "bytes": 4870,
+      "sha256": "cb53d3c023df2a827090c8f6d4f6e4b140c0f35d53eaa4c55efc6c7a9418e613"
+    },
+    {
+      "path": "aleteia/sigilo/ritual/assets/core/model.js",
+      "bytes": 4576,
+      "sha256": "3fcb964f5c250f5c3e6f8a3f9db51ae5f5f57ba834ebadb1616738e127705530"
+    },
+    {
+      "path": "aleteia/sigilo/ritual/assets/core/renderer.js",
+      "bytes": 8843,
+      "sha256": "5e51586cbbac76cc9812607434761098686036a31097697eabce60a605478f9b"
+    },
+    {
+      "path": "aleteia/sigilo/ritual/assets/effects.css",
+      "bytes": 1843,
+      "sha256": "1c6e29573d59154e78b9584dd64851ab20111b92dbe345343222fe6a5fd87cda"
+    },
+    {
+      "path": "aleteia/sigilo/ritual/assets/effects.js",
+      "bytes": 3945,
+      "sha256": "801941b859edd8ec743254f56232a4453a527b7bdaf0cd0a483eedb520c939c1"
+    },
+    {
+      "path": "aleteia/sigilo/ritual/assets/fonts/OFL-SourceCodePro.txt",
+      "bytes": 4566,
+      "sha256": "7c940e28a5388e9bba866cf0e408edda45fe0899ba98665b8f6ab31dc5e4b8ff"
+    },
+    {
+      "path": "aleteia/sigilo/ritual/assets/fonts/OFL-STIX.txt",
+      "bytes": 4519,
+      "sha256": "0c8825913b60d858aacdb33c4ca6660a7d64b0d6464702efbb19313f5765861a"
+    },
+    {
+      "path": "aleteia/sigilo/ritual/assets/fonts/SourceCodePro-Black.ttf",
+      "bytes": 207424,
+      "sha256": "37a4fd8a65b8d27580676cf956e8af3a2a6204dbc76dec4318ad0fed660bc89d"
+    },
+    {
+      "path": "aleteia/sigilo/ritual/assets/fonts/SourceCodePro-Regular.ttf",
+      "bytes": 210312,
+      "sha256": "74bd80d3e42a08517cd7e1108ba3d86f2da29ac0f3065be95e0357956ab9db37"
+    },
+    {
+      "path": "aleteia/sigilo/ritual/assets/fonts/SourceCodePro-Semibold.ttf",
+      "bytes": 206536,
+      "sha256": "014a0fdf42504ee1faf719a96eab5f9ffdade793f1d5c5729ad4606f2aedc765"
+    },
+    {
+      "path": "aleteia/sigilo/ritual/assets/fonts/STIXTwoMath-Regular.woff2",
+      "bytes": 551908,
+      "sha256": "094191335def3f0452c81ec0713cfc2f29bb6af8cecbf79b60881fbf2db97562"
+    },
+    {
+      "path": "aleteia/sigilo/ritual/assets/paper.js",
+      "bytes": 7486,
+      "sha256": "7f001ba76da8e95def627a5a8478e93cbe53efa4547f5f28956476f0b4e04f49"
+    },
+    {
+      "path": "aleteia/sigilo/ritual/assets/ritual-model.js",
+      "bytes": 5516,
+      "sha256": "f930f125f152951e0b6ad0891baa144c33759bae5ee097d49ecf657852d8b358"
+    },
+    {
+      "path": "aleteia/sigilo/ritual/assets/ritual.css",
+      "bytes": 27876,
+      "sha256": "b3e35a08c92b8fcd29fa3914642e17e6a6fa10df8ebce289566f6a431d61e4ae"
+    },
+    {
+      "path": "aleteia/sigilo/ritual/assets/ritual.js",
+      "bytes": 34642,
+      "sha256": "89b8f43069980a4b1cd8d117c16974000812af17aa71acfe92c59d50dbacd8c1"
+    },
+    {
+      "path": "aleteia/sigilo/ritual/assets/runas/agua.svg",
+      "bytes": 766,
+      "sha256": "7cbd0eb1ad956701adc85741609f436ceb4db240edbd84db36005ca38f9e414d"
+    },
+    {
+      "path": "aleteia/sigilo/ritual/assets/runas/ar.svg",
+      "bytes": 880,
+      "sha256": "52566402b2cc7424cd8de298671b7439c84cabd3acae31425d9c3733aaaf2f94"
+    },
+    {
+      "path": "aleteia/sigilo/ritual/assets/runas/energia.svg",
+      "bytes": 497,
+      "sha256": "6da458def65a8a42757a9abc1778f814f385cdb7efc0e231a94627b348b773e3"
+    },
+    {
+      "path": "aleteia/sigilo/ritual/assets/runas/fogo.svg",
+      "bytes": 905,
+      "sha256": "eb8afa239d2edf2b24bd1e0f127e792bc7fd002ff3f47e98ee8d3299d055f839"
+    },
+    {
+      "path": "aleteia/sigilo/ritual/assets/runas/sol.svg",
+      "bytes": 2410,
+      "sha256": "3c42f4a5740148a001f553a2c2f5f3ba19367beabf6920305c065a1596465b23"
+    },
+    {
+      "path": "aleteia/sigilo/ritual/assets/runas/tempo.svg",
+      "bytes": 451,
+      "sha256": "923937801772a57942d825bccbbae92e6eb8c5966a795deed2cbd1a0de1bb3f2"
+    },
+    {
+      "path": "aleteia/sigilo/ritual/assets/runas/terra.svg",
+      "bytes": 342,
+      "sha256": "128a10e11447283bb97a97546fc4857d73c1abf6e9b9fc68d365b95375314f95"
+    },
+    {
+      "path": "aleteia/sigilo/ritual/assets/runas/vida.svg",
+      "bytes": 872,
+      "sha256": "713d195cfe5de639f335e36931d0ed59fcc97abc43f68a873f6e3d36c5054bb8"
+    },
+    {
+      "path": "aleteia/sigilo/ritual/assets/scene.js",
+      "bytes": 16070,
+      "sha256": "3f02e135167d19b812ef0dbb9ae5ba0abe33c82089891c9732d864dbf759a76b"
+    },
+    {
+      "path": "aleteia/sigilo/ritual/assets/soa.svg",
+      "bytes": 8254,
+      "sha256": "a122fbedcaffc6832f8664799491676a67b6d35b6711953398044ee6f0f446dd"
+    },
+    {
+      "path": "aleteia/sigilo/ritual/assets/table.js",
+      "bytes": 17181,
+      "sha256": "1fc8ca1cc4504a3d67a56c193b79f8cb0a78548a30e1fb37a787c5eed728d8c7"
+    },
+    {
+      "path": "aleteia/sigilo/ritual/assets/viva-art.js",
+      "bytes": 30869,
+      "sha256": "4360164ee342ab7df7b0f7777ad081ed5cc01a9f257a7f146c714c9aaf5b072e"
+    },
+    {
+      "path": "aleteia/sigilo/ritual/assets/viva-fx.js",
+      "bytes": 7718,
+      "sha256": "7a0d93013077b85f0fda1c00b176065ea8be42540512bc1e1c37ca828c04c56b"
+    },
+    {
+      "path": "aleteia/sigilo/ritual/assets/viva-labels.js",
+      "bytes": 12266,
+      "sha256": "6b4beaacde26b6d94e7e6850878b57432f284058b03436ec624c62ca52a58296"
+    },
+    {
+      "path": "aleteia/sigilo/ritual/assets/viva-model.js",
+      "bytes": 11074,
+      "sha256": "2479b2f997b0f0849bf2dc355a9619ab7c8816ebbcded228b6a701f2667f1b43"
+    },
+    {
+      "path": "aleteia/sigilo/ritual/assets/viva-paper.js",
+      "bytes": 2174,
+      "sha256": "f15674caddd322eac39affdcfef9dc982064f04af5a92fb271bb1ffab555da4e"
+    },
+    {
+      "path": "aleteia/sigilo/ritual/assets/viva-scene.js",
+      "bytes": 24406,
+      "sha256": "878c66dc5b37a9d68a3a1541fdc5e3a6d077010164d2b7a2b8c6f64ac83b9c82"
+    },
+    {
+      "path": "aleteia/sigilo/ritual/assets/viva-ui.js",
+      "bytes": 11369,
+      "sha256": "5372ebc6eaf1dbfaf8463b9347db9c3b225829d784d8806c59358f8081823f35"
+    },
+    {
+      "path": "aleteia/sigilo/ritual/assets/viva.css",
+      "bytes": 4133,
+      "sha256": "7cf659d09cc4b6e88246d1ca86e431ad04a19338672a076e1883bb46c120b49c"
+    },
+    {
+      "path": "aleteia/sigilo/ritual/efeitos.html",
+      "bytes": 2739,
+      "sha256": "9361ba6dde1a6f7d6edc1fa907a72ff80d4b26d85d6b0287fbb7321c63b5d443"
+    },
+    {
+      "path": "aleteia/sigilo/ritual/index.html",
+      "bytes": 21263,
+      "sha256": "51859ea62ce187539a4650369b390bfea7a8a74c8ed5fa0696956f09046814ce"
+    },
+    {
+      "path": "SIGILLUM-Altares.html",
+      "bytes": 1881922,
+      "sha256": "f87ccb43e0bd08193a4319c05395b652e2410f104c7486012e74aebaca77e253"
+    },
+    {
+      "path": "PREVIA-EFEITOS.html",
+      "bytes": 1773093,
+      "sha256": "da167a479810dc3db98662cc7e55c4e5906e647564fc330353e7cefd1b9e9dbb"
+    }
+  ]
+}

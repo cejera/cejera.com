@@ -1,0 +1,62 @@
+:root {
+  --accent: #ead2a0;
+  --warm-line: #544c3d;
+}
+.arena { position:sticky; top:12px; }
+body.is-stage .arena { top:0; }
+.desk-tabs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; margin-bottom:16px; }
+.desk-tabs button, .desk-tabs button:last-child {
+  min-height:52px; padding:10px 8px; transform:none; border-color:#514d44;
+  background:#151411; line-height:1.3; font-size:clamp(.7rem,1vw,.9rem);
+}
+.desk-tabs button:hover { border-color:var(--accent); }
+.desk-tabs button[aria-pressed=true] { background:var(--accent); color:#201909; border-color:var(--accent); }
+body[data-mode=table] .journey,
+body[data-mode=table] #phase-progress,
+body[data-mode=table] #privacy-badge { display:none; }
+body[data-mode=table] #panel-table:has(#altar-guide:empty), .console-heading .eyebrow:empty,
+#setup-save-status:empty, #altar-save-status:empty, #viva-status:empty { display:none; }
+.setup-appearance, .appearance-panel, .table-inscription { border-top:1px solid var(--warm-line); margin-top:14px; }
+.setup-appearance summary, .appearance-panel summary { min-height:44px; font-size:.8rem; font-weight:600; }
+.altar-style-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.altar-style-fields label { display:flex!important; flex-direction:column; gap:5px; min-width:0; margin:0!important; font-size:.66rem!important; }
+.altar-style-fields select, #viva-inventory input, #viva-inventory select, #book-form input, #book-form select, #book-form textarea {
+  display:block; width:100%; min-width:0; min-height:42px; background:#10100f; border:1px solid #6b6355;
+  color:#f0e9dd; padding:8px; font-size:.79rem; line-height:1.45;
+}
+.altar-style-fields select { padding-left:7px; }
+#altar-tools { margin-top:16px; padding-top:13px; border-top:1px solid var(--warm-line); }
+.altar-actions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+.altar-actions button { min-width:0; min-height:44px; font-size:.68rem; padding:.4rem .2rem; }
+#restore-altar { margin-top:.6rem; }
+#inventory-category { display:none!important; }
+label[for=inventory-category] { display:none!important; }
+.inventory-filters { display:flex; flex-wrap:wrap; gap:5px; margin-top:10px; }
+.inventory-filters button { min-height:32px; padding:4px 7px; border:1px solid #5a5448; background:#1b1915; color:#ede3ce; font-size:.67rem; }
+.inventory-filters button[aria-pressed=true] { background:var(--accent); color:#201909; border-color:var(--accent); }
+.inventory-item:hover { border-color:var(--accent); }
+.inventory-grid { scrollbar-color:#796c55 #151310; }
+#book-form { display:grid; gap:8px; }
+#book-dialog h2 { margin-bottom:12px; }
+#book-form label, #label-text-controls label { color:var(--accent); font-size:.8rem; }
+#book-form textarea { resize:vertical; min-height:120px; background:#e5d9bd; color:#261d15; }
+#book-form .label-actions { margin-top:10px; }
+#restore-dialog { padding:20px; }
+#restore-dialog p { margin:12px 0 24px; }
+#restore-dialog div { display:flex; flex-wrap:wrap; gap:8px; }
+#card-dialog { width:min(390px,calc(100% - 32px)); text-align:center; }
+#card-detail { display:block; width:min(176px,45vw,35vh); height:auto; margin:18px auto; image-rendering:pixelated; }
+body[data-mode=table] #pause { display:none; }
+#label-text-controls { display:grid; gap:5px; margin-block:.8rem; }
+#label-text-controls input { min-height:42px; padding:.5rem; background:#101010; border:1px solid #777; }
+.inventory-config:not(.show-tarot) :is(label[for=tarot-choice],#tarot-choice),
+.inventory-config:not(.show-spread) :is(label[for=spread-count],#spread-count),
+.inventory-config:not(.show-tarot,.show-spread) { display:none; }
+@media (max-width:900px) {
+  .arena { position:relative; top:auto; }
+}
+@media (max-width:540px) {
+  .desk-tabs { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .desk-tabs button { min-height:43px; }
+  .altar-style-fields select { font-size:.69rem; }
+}
