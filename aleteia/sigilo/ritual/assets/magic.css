@@ -1,0 +1,37 @@
+:root { --element-accent:#b0e0c5; --accent:var(--element-accent); }
+body { background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--element-accent) 10%,#121016),#0b090f 60%); }
+.desk-tabs { grid-template-columns:repeat(5,minmax(0,1fr)); }
+.arena,.console { border-color:color-mix(in srgb,var(--element-accent) 24%,#26232d); }
+.primary:not(:disabled) { background:var(--element-accent); border-color:var(--element-accent); color:#18131c; }
+#magic-toolbar { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:9px 15px; border:1px solid #62526a; padding:14px; margin:0 0 16px; background:#181320; }
+#spell-form label,.magic-fields label,#magic-copy-fields label,.rune-bench label,.training-profile label,#grim-dialog label { font-size:.76rem; color:#eadfc7; }
+.spell-line { display:flex; gap:8px; }
+#spell-word,#magic-copy,.magic-fields select,.rune-bench select,.training-profile :is(input,select),#grim-filter,.animal-coat select { min-width:0; min-height:42px; padding:8px 10px; display:block; width:100%; color:#eee9dc; background:#131018; border:1px solid #71627f; font-size:.82rem; }
+#spell-form .primary { min-height:40px; padding:6px 12px; box-shadow:none; }
+.magic-buttons { display:flex; gap:6px; flex-wrap:wrap; }
+.magic-buttons button { padding:8px 10px; min-height:42px; font-size:.75rem; }
+.magic-gear { grid-column:1/-1; border-top:1px solid #4d4256; padding-top:7px; font-size:.78rem; }
+.magic-gear summary { padding:5px 0; }
+.magic-fields,.training-profile { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; margin:.6rem 0; }
+#presence-warning,#magic-status,#cast-status { grid-column:1/-1; color:#dec6aa; font-size:.78rem; overflow-wrap:anywhere; }
+#magic-status:empty,#cast-status:empty { display:none; }
+#magic-undo { grid-column:1/-1; justify-self:start; }
+#training-panel { display:grid; align-items:start; grid-template-columns:minmax(0,1fr) 306px; gap:14px; margin:0 0 16px; }
+.training-stage,.rune-bench { padding:12px; background:#171421; border:1px solid #5f5069; }
+.training-stage h2,.rune-bench h3 { margin:0 0 8px; font-size:1rem; color:#f1e2c2; }
+#training-world { width:100%; display:block; image-rendering:pixelated; aspect-ratio:16/9; }
+#rune-pad { display:block; width:min(100%,240px); height:auto; aspect-ratio:1; touch-action:none; margin:8px auto; border:1px solid #74647b; cursor:crosshair; }
+.training-profile { grid-template-columns:repeat(2,minmax(0,1fr)); }
+body[data-altar=training] :is(.workstation,.journey,.desk-options,.desk-tip,.settings,#phase-progress) { display:none!important; }
+#grim-dialog { max-width:min(680px,calc(100% - 24px)); width:100%; }
+#grim-dialog label { margin-top:.6rem; display:block; }
+#grim-results { max-height:52vh; overflow:auto; padding:7px 5px; }
+#grim-results details { border-block-end:1px solid #504556; padding:8px; }
+#grim-results summary { cursor:pointer; }
+#grim-results p { font-size:.78rem; color:#dbd2c8; margin:8px 0; }
+#grim-results button { color:var(--element-accent); background:#221a2d; padding:4px; }
+.animal-coat { margin:.6rem 0; }
+@media(max-width:850px){#training-panel{grid-template-columns:1fr} #magic-toolbar{grid-template-columns:1fr} }
+@media(max-width:540px){.desk-tabs{grid-template-columns:repeat(2,minmax(0,1fr))} .magic-fields{grid-template-columns:repeat(2,minmax(0,1fr))} }
+#detail-canvas.label-detail {image-rendering:auto;}
+

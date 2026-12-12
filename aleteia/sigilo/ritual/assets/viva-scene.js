@@ -142,6 +142,7 @@
         item.slotIndex=drag.originSlot;
         if(this.discard(item.id))return {...result,trashed:true};
       }
+      if(this.handleOfferingDrop?.(item,drag))return result;
       if(item.kind.startsWith('herb-')&&this.addHerb(item))return result;
       if(item.kind==='tarot')this.snapCard(item);
       if(OFFERINGS.has(item.kind))this.snapOffering(item);
@@ -390,6 +391,7 @@
         const settle=s.soft?0:Math.sin(age*Math.PI*2)*2.8*(1-age);
         const tilt=s.soft||!held?0:this.drag.vx*7;
         const lift=held?6:settle;
+        const flight=this.itemFlight?.(item,s);
         if(!isMat(item)){
           ctx.save();
           ctx.globalAlpha=held ? .4 : .23;
@@ -408,7 +410,7 @@
         }else{
           item.forcedOpen=item.kind==='ink'&&s.stage==='draw';
           const bob=s.soft?0:Math.sin(G.clamp((s.time-item.reacted)/1000)*Math.PI)*1.5;
-          A.draw(ctx,{...item,y:item.y-bob-lift,rotation:(item.rotation||0)+tilt},s.time,s.soft);
+          A.draw(ctx,{...item,x:flight?.x??item.x,y:(flight?.y??item.y)-bob-lift,rotation:(item.rotation||0)+tilt+(flight?.rotation||0)},s.time,s.soft);
         }
         if(item.id===this.selectedId){
           ctx.globalAlpha=held ? .8 : .5;

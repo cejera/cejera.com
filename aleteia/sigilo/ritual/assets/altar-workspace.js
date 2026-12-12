@@ -73,6 +73,7 @@
       item.born = range(data.born, 0, Date.now(), Date.now());
       item.color = integer(data.color, 0, root.RitualGraphics.CANDLES.length - 1, settings.candle);
       item.lit = data.lit !== false;
+      if(!item.lit) item.extinguishedAt=range(data.extinguishedAt,item.born,Date.now(),Date.now());
     }
     if (kind === 'book') {
       item.title = string(data.title, 42);
@@ -87,7 +88,7 @@
     if (kind === 'mat-spread') item.slots = [3, 5, 7].includes(data.slots) ? data.slots : 5;
     if (kind === 'spoon') item.cauldronId = string(data.cauldronId, 16);
     if (kind === 'cauldron') item.ingredients = Array.isArray(data.ingredients) ? data.ingredients.filter(id => herbs.has(id)).slice(0, 8) : [];
-    if (kind.startsWith('bottle-') || kind === 'cauldron') {
+    if (kind.startsWith('bottle-') || kind === 'cauldron' || kind === 'chalice') {
       if (typeof data.potion?.signature === 'string' && data.potion.signature.length < 180) {
         const inputs = data.potion.signature.split('|').flatMap(entry => {
           const [herb, amount] = entry.split(':');
@@ -101,6 +102,26 @@
       item.labelOps = cleanOps(data.labelOps);
       item.labelText = string(data.labelText, 54);
     }
+    if (kind.startsWith('bottle-')) item.servings = item.potion ? integer(data.servings, 0, 3, 3) : 0;
+    if (kind === 'bread-loaf' || kind === 'wine-bottle') item.servings = integer(data.servings, 0, 4, 4);
+    if (kind === 'chalice') {
+      if (data.drink?.id === 'wine') item.drink = { id:'wine', color:'#8b314b' };
+      if (data.drink?.id === 'potion' && item.potion) item.drink = { id:'potion', color:item.potion.color };
+      item.servings = item.drink ? integer(data.servings, 0, 1, 1) : 0;
+      if (!item.servings) { delete item.drink; delete item.potion; }
+    }
+    if (root.RitualOfferings.animals.includes(kind)) {
+      item.offered = data.offered === true;
+      item.coat = root.MagicEquipment.lookup(root.MagicEquipment.coats[kind],data.coat)?.[0] || 'default';
+    }
+    const coinFace = face => ['heads','tails'].includes(face) ? face : undefined;
+    if (kind.startsWith('coin-')) item.face = coinFace(data.face);
+    if (kind === 'coins') {
+      item.contents = Array.isArray(data.contents) ? data.contents.slice(0,24)
+        .filter(coin => ['coin-bronze','coin-silver','coin-gold'].includes(coin?.kind))
+        .map(coin => ({ kind:coin.kind, face:coinFace(coin.face) })) : [];
+    }
+    root.PropInteractions.persistent(item,data);
     item.tint = integer(data.tint, 0, 7, 0);
     if (kind === 'incense' || kind === 'moon-lamp') item.lit = data.lit !== false;
     item.slotParent = string(data.slotParent, 16) || null;
@@ -119,6 +140,7 @@
       if (!Array.isArray(saved?.items) || saved.items.length > D.MAX_ITEMS) throw new Error('A configuração dos altares está incompleta.');
       const altar = blankAltar(style(saved.settings || {}, base));
       altar.title = string(saved.title, 72) || altar.title;
+      altar.magicText = string(saved.magicText,240);
       const seen = new Set();
       altar.items = saved.items.map(item => cleanItem(item, altar.settings)).filter(item => {
         if (!item || seen.has(item.id)) return false;
@@ -135,13 +157,14 @@
       if (Array.isArray(saved.deck) && saved.deck.length <= cardIds.size && saved.deck.every(id => cardIds.has(id))) altar.deck = [...new Set(saved.deck)];
       rooms[id] = altar;
     }
-    return { name, pen: data.profile.pen, active: pick(ALTARS, data.active, 'ritual').id, rooms };
+    return { name, pen: data.profile.pen, active: pick(ALTARS, data.active, 'ritual').id, rooms, magic:data.magic, training:data.magic?.training===true,draconic:data.draconic,dragonActive:data.dragonActive===true };
   }
   class Workspace {
     constructor(scene) {
       this.scene = scene;
       this.active = 'ritual';
       this.rooms = {};
+      this.scene.gore = false;
     }
     get current() { return this.rooms[this.active]; }
     capture() {
@@ -223,15 +246,15 @@
       const altars = {};
       for (const { id } of ALTARS) {
         const a = this.rooms[id];
-        altars[id] = { settings: a.settings, title: a.title, deck: a.deck,
+        altars[id] = { settings: a.settings, title: a.title, magicText:a.magicText, deck: a.deck,
           items: a.items.map(item => {
             const copy = cleanItem(item, a.settings);
             if (copy?.potion) copy.potion = { signature: copy.potion.signature };
             return copy;
           }).filter(Boolean) };
       }
-      return JSON.stringify({ format: 'sigillum-altares', version: 1, profile, active: this.active, altars });
+      return JSON.stringify({ format: 'sigillum-altares', version: 1, profile, active: this.active, altars, magic:this.magicSnapshot?.(),draconic:this.dragonSnapshot?.(),dragonActive:this.dragonActive?.()===true });
     }
   }
-  root.AltarWorkspace = { Workspace, ALTARS, covers, palette, style, readSave };
+  root.AltarWorkspace = { Workspace, ALTARS, covers, palette, style, readSave, cleanItem };
 })(window);

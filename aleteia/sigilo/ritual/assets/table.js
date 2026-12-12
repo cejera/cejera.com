@@ -137,6 +137,15 @@
         ctx.restore();
       }
     }
+    drawIsolatedItem(ctx,item,time){
+      if(item.native && !['ink','candle'].includes(item.kind)){
+        const original=PROPS.find(prop=>prop.id===item.id);
+        ctx.save();
+        ctx.translate(item.x-original.x,item.y-original.y);
+        this.constructor.tableDrawItems.call(this,ctx,{time,soft:true,stage:'free'},[{...item,x:original.x,y:original.y,homeX:original.x,homeY:original.y,reacted:-10000}]);
+        ctx.restore();
+      }else root.VivaArt.draw(ctx,item,time,true);
+    }
     setPaper(c){const ctx=this.paperSource.getContext('2d');ctx.clearRect(0,0,200,200);ctx.drawImage(c,0,0);}
     startDestruction(index){this.element=index;const ctx=this.paperSource.getContext('2d'),data=ctx.getImageData(0,0,200,200).data,rand=G.random(921+index);this.chunks=[];const size=this.soft?6:4;for(let y=0;y<200;y+=size)for(let x=0;x<200;x+=size)if(data[(Math.min(y+2,199)*200+Math.min(x+2,199))*4+3]>15)this.chunks.push({sx:x,sy:y,x:220+x,y:55+y,r:rand(),r2:rand(),a:rand()*TAU,size});this.fragments=[];}
     forget(){super.forget();this.chunks=[];this.paperSource.getContext('2d').clearRect(0,0,200,200);}
@@ -176,5 +185,6 @@
       if(s.stage==='draw'&&s.cursor?.active){const x=220+s.cursor.x,y=55+s.cursor.y;line(ctx,x-3,y,x+3,y,'#555');line(ctx,x,y-3,x,y+3,'#555');}
     }
   }
+  RitualTable.tableDrawItems = RitualTable.prototype.drawItems;
   root.RitualGraphics=Object.freeze({pen,elementPoints,CANDLES,PROPS});root.RitualScene=RitualTable;
 })(window);

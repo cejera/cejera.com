@@ -88,6 +88,7 @@
         link.remove();
         setTimeout(() => URL.revokeObjectURL(url), 2000);
         hooks.status('Save pronto para baixar.');
+        hooks.saved?.();
       });
       for (const button of document.querySelectorAll('[data-load-workspace]')) {
         button.addEventListener('click', () => $('load-workspace').click());

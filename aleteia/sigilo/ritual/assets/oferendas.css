@@ -1,0 +1,14 @@
+.altar-media { margin-top:7px; }
+.altar-media button { min-height:40px; }
+.gore-setting { margin-top:11px; color:#cbc0a9; }
+#offering-actions:not(:empty) { margin:.65rem 0; }
+#offering-actions button[data-action="share-potion"],
+#offering-actions button[data-action="coin-flip"],
+#offering-actions button[data-action="sip"] { border-color:#c2a36a; }
+#detail-dialog { width:min(660px,calc(100% - 28px)); }
+#detail-dialog h2 { font-size:1.25rem; }
+.detail-view { max-width:100%; max-height:min(56dvh,520px); overflow:auto; margin:14px 0; padding:16px; border:1px solid #776a53; background-color:#171512; background-image:conic-gradient(#211e19 0 25%,transparent 0 50%,#211e19 0 75%,transparent 0); background-size:20px 20px; }
+#detail-canvas { display:block; height:auto; margin:auto; image-rendering:pixelated; }
+.detail-range { display:flex; justify-content:space-between; font-size:.82rem; color:#ded1b6; }
+#detail-dialog .label-actions { margin-top:.5rem; }
+@media(max-width:480px) { #detail-dialog { padding:16px; } .detail-view { padding:9px; } }

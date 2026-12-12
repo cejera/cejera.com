@@ -270,6 +270,20 @@
       return target;
     }
 
+    detail(item,scale=4) {
+      const result=document.createElement('canvas');
+      result.width=WIDTH*scale; result.height=HEIGHT*scale;
+      const ctx=result.getContext('2d');
+      ctx.scale(scale,scale);
+      ctx.fillStyle='#ddd4bb';ctx.fillRect(0,0,WIDTH,HEIGHT);
+      const artwork=document.createElement('canvas');
+      artwork.width=result.width;artwork.height=result.height;
+      const ink=artwork.getContext('2d');ink.scale(scale,scale);
+      for(const op of item.labelOps||[])this.paint(ink,op);
+      this.paintText(ink,cleanText(item.labelText));
+      ctx.drawImage(artwork,0,0,WIDTH,HEIGHT);
+      return result;
+    }
     rebuild(item) {
       const ops = item.labelOps || [];
       const text = cleanText(item.labelText);
