@@ -45,7 +45,7 @@
       ['Cerquilha','shield1','Cria um escudo leve.','#'],['Cruz','shield2','Cria um escudo médio.'],
       ['Ægishjálmur','shield3','Cria um escudo forte com oito braços.','Aegishjalmur|Aegisjhalmur'],
       ['Luas de Hécate','torches','Escurece o cenário e acende três tochas.','Luas de Hekate'],
-      ['Epsilon délfico','sun','Ilumina a cena e o alvo.','Epsilon de Delfos|Epsilon délfico (Ε)|Epsilon délfico (ΕΙ)|ΕΙ|Ε'],
+      ['Epsilon délfico','sun','Dois arcos opostos, uma cruz. O alvo e o campo se iluminam.','Epsilon de Delfos|Épsilon délfico|Epsilon délfico (Ε)|Epsilon délfico (ΕΙ)|ΕΙ|Ε'],
       ['Coração','heart','Traça um coração luminoso.'],
       ['Fehu','gold','Espalha uma chuva dourada.','ᚠ'],['Algiz','shield2','Traça uma barreira em três ramos.','ᛉ'],
       ['Raidho','wind','Gera um caminho de vento.','ᚱ'],['Sowilo','lightning','Abre um caminho de luz em zigue-zague.','ᛋ'],

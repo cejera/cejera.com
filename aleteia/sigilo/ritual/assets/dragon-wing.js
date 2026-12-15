@@ -84,8 +84,7 @@
       });
       if(readLocal(autosaveKey))byId('continue-dragon-auto').hidden=false;
       this.canvas.addEventListener('click',event=>{
-        const b=this.canvas.getBoundingClientRect(),x=(event.clientX-b.left)/b.width*640,y=(event.clientY-b.top)/b.height*360;
-        const hit=this.hot.findLast(o=>Math.hypot((x-o.x)*.88,y-o.y)<o.r);
+        const hit=this.targetAt(event);
         if(hit?.type==='pet')this.pick(hit.id);else if(hit?.type==='egg')this.pickEgg(hit.id);
       });
       this.unload=event=>{
@@ -107,7 +106,7 @@
       this.owner=name;
       if(raw!==undefined||changed){
         this.life.load(raw,name,now,readLocal(registryKey));
-        this.selection='';this.selectedEgg='';this.lastWall=now;this.lastReal=performance.now();
+        this.selection='';this.selectedEgg='';this.lastStructure=null;delete byId('dragon-name').dataset.pet;this.lastWall=now;this.lastReal=performance.now();
         this.next=0;this.unsaved=false;
         this.candles=Math.floor(Math.max(0,Math.min(7,Number(raw?.candles)||0)));
         this.auto=raw?.auto!==false;byId('dragon-autosave').checked=this.auto;
@@ -115,6 +114,7 @@
       }
     }
     setPage(page){
+      if(this.page!==page)text('dragon-status','');
       this.page=page==='pets'?'pets':'nursery';
       for(const button of byId('dragon-wing').querySelectorAll('[data-dragon-page]'))button.setAttribute('aria-pressed',String(button.dataset.dragonPage===this.page));
       byId('dragon-panel-nursery').hidden=this.page!=='nursery';
@@ -200,7 +200,12 @@
     }
     checkCandles(){this.life.candles(this.candles,this.owner,Date.now(),event=>this.event(event));}
     clearCandles(){this.candles=0;this.dirty();this.report('Velas da Ala apagadas.');}
-    pick(id){this.selection=id;this.refresh(true);}
+    targetAt(event){
+      const b=this.canvas.getBoundingClientRect();
+      const x=(event.clientX-b.left)*640/b.width,y=(event.clientY-b.top)*360/b.height;
+      return this.hot?.findLast(o=>Math.hypot((x-o.x)*.88,y-o.y)<o.r);
+    }
+    pick(id){this.selection=id;this.refresh();}
     searchOrder(value,mode){
       if(!this.owner)return null;
       const separator=value.indexOf(':');
@@ -281,10 +286,14 @@
       const eggList=byId('dragon-egg-list'),petList=byId('dragon-pet-list');
       const visible=this.life.activeDragons(this.owner);
       if(!visible.some(p=>p.id===this.selection))this.selection=visible[0]?.id||'';
-      if(!this.selectedEgg&&this.life.eggs.length&&!this.life.eggs[0].reserve)this.selectedEgg=this.life.eggs[0].id;
+      if(!this.life.eggs.some(e=>e.id===this.selectedEgg)){
+        const first=this.life.eggs.find(e=>!e.reserve);this.selectedEgg=first?.id||'';
+        this.selNest=first?.nest||'stone';byId('dragon-nest-select').value=this.selNest;
+      }
       const pet=visible.find(d=>d.id===this.selection),egg=this.life.eggs.find(e=>e.id===this.selectedEgg);
-      if(force||this.lastStructure!==[...visible.map(d=>d.id+':'+d.name+':'+d.level+':'+Boolean(d.visitUntil)),...this.life.eggs.map(e=>e.id+':'+e.reserve)].join('|')){
-        this.lastStructure=[...visible.map(d=>d.id+':'+d.name+':'+d.level+':'+Boolean(d.visitUntil)),...this.life.eggs.map(e=>e.id+':'+e.reserve)].join('|');
+      const structure=[...visible.map(d=>d.id+':'+d.name+':'+d.level+':'+Boolean(d.visitUntil)),...this.life.eggs.map(e=>e.id+':'+e.reserve)].join('|');
+      if(this.lastStructure!==structure){
+        this.lastStructure=structure;
         eggList.replaceChildren();petList.replaceChildren();
         if(!this.life.eggs.length)eggList.textContent='Ainda não há ovos. Adote um guardião.';
         if(!visible.length)petList.textContent='O pátio aguarda o primeiro nascimento ou uma carta.';
@@ -293,7 +302,12 @@
           item.style.setProperty('--dragon-tone',s.accent);
         }
         for(const d of visible){
-          const s=C.find(d.species),item=createChip(petList,d.name,d.visitUntil?'Visitante':s.name+' · '+d.level,d.id,()=>this.pick(d.id));
+          const s=C.find(d.species),note=d.name===s.name?s.element:s.name;
+          const item=createChip(petList,d.name,d.visitUntil?'Visitante':note+' · '+d.level,d.id,()=>this.pick(d.id));
+          const head=document.createElement('canvas');head.width=54;head.height=50;
+          const face=head.getContext('2d');face.imageSmoothingEnabled=false;
+          face.drawImage(byId('texture-wyrms'),71,C.species.indexOf(s)*192+6,54,50,0,0,54,50);
+          item.prepend(head);
           item.style.setProperty('--dragon-tone',s.accent);
         }
       }
@@ -354,28 +368,40 @@
         });
       }else{
         const pets=this.life.activeDragons(this.owner,now);
-        const focused=pets.find(p=>p.id===this.selection),others=pets.filter(p=>p!==focused);
-        const spots=[[100,191],[170,187],[240,184],[320,183],[400,184],[470,187],[540,191],[103,285],[172,298],[230,308],[410,308],[468,298],[537,285]];
-        others.forEach((pet,i)=>{const [x,y]=spots[i];this.drawPet(pet,x,y,.38,time,now,soft);});
-        if(focused)this.drawPet(focused,320,263,.82,time,now,soft,true);
+        const focused=pets.find(p=>p.id===this.selection)||pets[0],others=pets.filter(p=>p!==focused);
+        const spots=[[100,191],[170,187],[240,184],[320,183],[400,184],[470,187],[540,191],[83,285],[151,298],[217,308],[423,308],[489,298],[557,285]];
+        others.forEach((pet,i)=>{const [x,y]=spots[i];this.drawPet(pet,x,y,.412,time,now,soft);});
+        if(focused)this.drawPet(focused,320,261,1.04,time,now,soft,true);
       }
       if(presences?.length)root.MagicFX.presence(c,presences,time,soft);
       for(const fx of effects||[])root.MagicFX.draw(c,fx,time,fx.target?.x??320,fx.target?.y??218,soft);
     }
     drawPet(pet,x,y,scale,time,now,soft,selected=false){
       const mission=this.life.missions[pet.id];
+      let dir=x>344&&!selected?-1:1;
       if(mission){
         const p=(now-mission.start)/(mission.until-mission.start);
         if(p>.24&&p<.84||soft)return;
-        const lift=p<.25?p/.25:(1-p)/.16;
-        y-=Math.max(0,lift)*220;x+=Math.max(0,lift)*180;
+        const departing=p<.25,f=Math.max(0,Math.min(1,departing?p/.24:(1-p)/.16));
+        const arc=f*f*(3-2*f);
+        dir=departing?1:-1;
+        x+=arc*228;y-=(y+65)*arc;
+        scale*=1-.72*arc;
+        for(let n=0;n<8;n++){
+          const q=f*27+n*2;
+          A.p(this.ctx,x-dir*q,y+Math.sin(n+time/133)*6+dir*q*.44,n%2+1,1,n%2?'#ffe7be':'#cba5f6');
+        }
       }
       const s=C.find(pet.species),phase=C.phase(pet.level)[1];
-      root.DragonArt.drawDragon(this.ctx,s,x,y,scale,{phase,time:soft?0:time+pet.born%3000,soft,selected,fly:Boolean(mission)});
-      if(!mission)this.hot.push({x,y,r:selected?53:34,type:'pet',id:pet.id});
+      root.DragonArt.drawDragon(this.ctx,s,x,y,scale,{phase,time:soft?0:time+pet.born%3000,soft,selected,flight:Boolean(mission),facing:dir});
+      if(mission)return;
+      this.hot.push({x,y:y-(selected?10:4),r:selected?68:32,type:'pet',id:pet.id});
       const c=this.ctx;c.textAlign='center';c.textBaseline='middle';c.font='600 '+(selected?11:8)+'px "Source Code Pro", monospace';
-      c.fillStyle=selected?'#f1deb6':'#d2bfda';
-      c.fillText(pet.name,x,y+(selected?47:27),selected?210:68);
+      const width=Math.min(c.measureText(pet.name).width,selected?184:59)+9;
+      const baseline=y+(selected?56:26);
+      A.p(c,x-width/2,baseline-(selected?8:6),width,selected?16:12,'#150e20da');
+      c.fillStyle=selected?'#ffe1a0':'#f2e5fd';
+      c.fillText(pet.name,x,baseline,width-9);
     }
   }
   root.DragonWing=Wing;

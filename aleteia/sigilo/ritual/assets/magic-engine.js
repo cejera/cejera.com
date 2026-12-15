@@ -153,7 +153,7 @@
     cast(value){
       const key=C.normalize(value);
       if(!key){this.status('Digite uma palavra mágica ou lance uma runa.');return;}
-      $('spell-word').value=value;
+      this.lastCast=this.clock;this.training.lastCast=this.clock;$('spell-word').value=value;
       const draconic=this.scene.dragonWing?.searchOrder(value,this.opts.mode());
       if(draconic?.handled){if(draconic.fx)this.flash(draconic.fx);$('cast-status').textContent=draconic.text||'Encantamento dracônico lançado.';return;}
       this.resolveWithoutFusion();
@@ -252,7 +252,7 @@
       if(this.aura)root.MagicFX.presence(ctx,this.list,time,soft,this.scene.items);
       this.effects=this.effects.filter(e=>time-e.start<e.duration);
       for(const e of this.effects)root.MagicFX.draw(ctx,e,time,e.target?.x??320,e.target?.y??165,soft);
-      E.draw(ctx,44,307,this.gear,.80,time,soft);
+      E.draw(ctx,44,307,this.gear,.80,time,soft,time-this.lastCast);
     }
     switchMode(){
       $('magic-copy').value=this.workspace.current?.magicText||'';

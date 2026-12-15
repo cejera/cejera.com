@@ -1,0 +1,77 @@
+#sky-title{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;object-fit:cover;object-position:center 54%;image-rendering:pixelated;}
+@media(max-width:880px){ #sky-title {object-position:center 5%;} }
+#sky-button { display:flex; align-items:center; text-align:left; padding:0 9px; min-height:44px; gap:9px; background:#1e162c; border:1px solid #50405f; }
+#sky-button canvas { width:37px; height:37px; }
+#sky-button span { display:grid; gap:3px; text-transform:none; line-height:1.2; }
+#sky-button b { font-weight:600; color:var(--gilt); font-size:13px; }
+#sky-button small { font-size:11px; color:#d4c4dd; }
+#sky-button i { width:7px; height:7px; transform:rotate(45deg); border:solid #ecbf7c; border-width:0 1px 1px 0; margin:0 6px 3px; }
+#sky-button:hover { border-color:#dfbf88; }
+#sky-dialog { width:min(555px,96vw); padding:22px 26px; max-height:90dvh; }
+#sky-dialog canvas,#sky-button canvas { image-rendering:pixelated; }
+#sky-dialog :is(h2,h3,p){margin:0;}
+#sky-dialog h2 { font-size:32px; }
+#sky-dialog h3 { font:24px var(--head); }
+#sky-dialog details { border-block:1px solid var(--line); padding:10px 0; }
+#sky-dialog summary { font-size:13px; color:var(--gilt); }
+#sky-dialog .sky-top>button { margin:0; }
+#sky-dialog input[type=number] { border:1px solid #64527a; background:#15101f; color:var(--ink); height:40px; padding:7px; }
+#sky-dialog form button:not(.primary) { background:#2b1f39; border:1px solid #5d4b71; }
+#sky-dialog .sky-now>div { min-width:0;flex:1; }
+#sky-dialog .sky-now canvas { flex-shrink:0; }
+body .dragon-chip { display:grid;grid-template-columns:36px minmax(0,1fr);align-items:center;padding:6px;column-gap:5px; }
+.dragon-chip canvas {grid-row:1/3;width:36px;height:34px;image-rendering:pixelated;}
+.dragon-chip:not(:has(canvas)) {display:block;}
+.dragon-chip strong,.dragon-chip small { width:100%; }
+#sky-dialog form { display:grid;grid-template-columns:1fr 1fr;gap:10px; margin-block:12px; }
+#sky-dialog form label { min-width:0; font-size:12px; }
+#sky-dialog :is(input[type=number],select) { width:100%; font-size:13px; }
+#sky-settings .wide { grid-column:1/-1; }
+#sky-dialog button { font-size:12px; }
+#sky-dialog p,#sky-dialog small { color:#c9b9cd; font-size:12px; line-height:1.55; }
+#sky-dialog details p:not(:empty),#sky-dialog .sky-foot { margin-top:14px; }
+#sky-dialog .sky-top,.sky-now,#sky-dialog article { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+#sky-dialog .sky-top button { flex:0 0 36px; width:36px; height:36px; min-height:36px; padding:0; }
+#sky-dialog .sky-now { justify-content:flex-start; gap:17px; margin-block:18px; }
+.sky-now strong { color:var(--gilt); display:block; margin-bottom:4px; font-size:16px; }
+#sky-dialog article { font-size:13px; padding:9px 0; border-bottom:1px solid #443653; }
+#sky-dialog article div { flex:1; }
+#sky-dialog article small { display:block; }
+#sky-dialog article time { font-size:12px; color:#ead7ba; text-align:right; }
+#sky-dialog .upcoming b { color:#f5ca86; }
+#sky-dialog section { margin-top:21px; }
+#sky-dialog section .sky-top>div { white-space:nowrap; }
+#sky-dialog .sky-top+h3 { margin-top:12px; }
+body[data-mode=table] .arena-top::before { content:'Botão direito ou toque longo para ver ações';font-size:12px;color:#d8c8e1; }
+@media(min-width:881px) {
+  body[data-stage=idle] main:has(.setup-appearance[open]) .intro { position:sticky;top:10px;align-self:start;height:var(--height); }
+  body:not([data-stage=idle]) :is(#controls,.dragon-side,.rune-bench) { max-height:max(455px,calc(100dvh - 210px)); }
+  body:not([data-stage=idle])[data-mode=ritual] #controls { max-height:max(455px,calc(100dvh - 251px)); }
+  .utility-rail button:last-child{font-size:0;gap:0;}
+}
+@media(min-width:1180px){
+  body:not(.is-stage) .arena { display:grid;grid-template-columns:1fr auto; }
+  .arena>:not(.utility-rail,.active-items) { grid-column:1/-1; }
+  .utility-rail { padding-left:0; }
+  .active-items {min-width:0;}
+}
+@media(max-width:880px) {
+  .masthead .brand span,#sky-button i{display:none;}
+  .masthead {gap:8px;}
+}
+@media(max-width:660px){
+  .masthead { flex-wrap:wrap; }
+  #sky-button { order:5;width:100%; padding:1px 8px;gap:6px;min-height:35px; }
+  #sky-button i {display:block;margin-left:auto;}
+  #sky-button span {display:flex; align-items:center; justify-content:space-between;flex:1;gap:4px;}
+  #sky-button small {font-size:10px; text-align:right;}
+  #sky-button b {font-size:11px;}
+  #sky-button canvas { height:30px;width:30px; }
+  #sky-dialog{padding:16px;}
+  #sky-dialog h2{font-size:25px;}
+  #sky-dialog article {font-size:12px;gap:7px;}
+  #sky-dialog article time {max-width:92px;font-size:11px;}
+  #sky-dialog .sky-now { gap:10px; }
+  #sky-dialog .sky-now canvas {width:52px;}
+  body[data-mode=table] .arena-top::before{content:'Segure para ver ações';font-size:11px;}
+}

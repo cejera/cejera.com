@@ -50,15 +50,15 @@
         $('inventory-filters').append(button);
       }
     }
-    filter(){const category=$('inventory-category').value,search=$('inventory-search').value.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();for(const{b,spec}of this.cards){const name=spec.name.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();b.hidden=(category!=='Todos'&&spec.category!==category)||!name.includes(search);}for(const button of $('inventory-filters').children)button.setAttribute('aria-pressed',String(button.dataset.category===category));const options=document.querySelector('.inventory-config');options.classList.toggle('show-tarot',category==='Oráculos');options.classList.toggle('show-spread',category==='Panos');}
-    add(kind){if(kind.startsWith('mat-')&&this.hooks.state().mode==='ritual')this.hooks.mode('altar');const options={};if(kind==='tarot'&&$('tarot-choice').value!=='random')options.cardId=$('tarot-choice').value;if(kind==='mat-spread')options.slots=+$('spread-count').value;const item=this.scene.spawn(kind,options);if(item){this.audio.cue('confirm');this.refresh();}}
+    filter(){const category=$('inventory-category').value,search=$('inventory-search').value.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();for(const{b,spec}of this.cards){const name=spec.name.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();b.hidden=(category!=='Todos'&&spec.category!==category)||!name.includes(search);}for(const button of $('inventory-filters').children)button.setAttribute('aria-pressed',String(button.dataset.category===category));this.onFilter?.(category);const options=document.querySelector('.inventory-config');options.classList.toggle('show-tarot',category==='Oráculos');options.classList.toggle('show-spread',category==='Panos');}
+    add(kind){if(kind.startsWith('mat-')&&this.hooks.state().mode==='ritual')this.hooks.mode('altar');const options={};if(kind==='tarot'&&$('tarot-choice').value!=='random')options.cardId=$('tarot-choice').value;if(kind==='mat-spread')options.slots=+$('spread-count').value;const item=this.scene.spawn(kind,options);if(item){this.audio.cue('confirm');this.refresh();}return item;}
     handleResult(result){if(!result)return;const item=this.scene.item(result.id);if(result.clicked&&item?.kind==='spoon'&&this.scene.lastCombination){this.audio.noise(.4,700,.08);this.audio.tone(220,.6,'triangle',.1,330);}this.refresh();}
     refresh(){
       const scene=this.scene,item=scene.selected();$('viva-selected').hidden=!item;$('inventory-count').textContent=scene.items.length+' / '+D.MAX_ITEMS+' objetos neste altar';$('undo-discard').disabled=!scene.discarded.length;
       if(item){$('object-name').textContent=item.name;$('object-status').textContent=this.description(item);$('label-object').hidden=!item.kind.startsWith('bottle-');$('rotate-object').hidden=item.kind!=='tarot';$('inspect-tarot').hidden=item.kind!=='tarot'||!item.faceUp;$('herb-to-pot').hidden=!item.kind.startsWith('herb-');$('discard-object').disabled=!scene.canDiscard(item);$('potion-bench').hidden=item.kind!=='cauldron';if(item.kind==='cauldron'){$('potion-ingredients').textContent=item.ingredients?.length?item.ingredients.map(id=>D.HERBS.find(h=>h.id===id)?.name||id).join(' + '):'Sem ervas. Arraste ingredientes para dentro.';$('potion-result').textContent=item.potion?'Poção: '+item.potion.name:'Aguardando a colher.';}}
       this.refreshActions(item);
       this.refreshCoat(item);
-      const select=$('desk-item'),current=select.value;select.replaceChildren();for(const it of scene.items){const option=document.createElement('option');option.value=it.id;option.textContent=it.name+(it.id.startsWith('viva-')?' · '+it.id.slice(5):'');select.append(option);}select.value=scene.item(current)?current:scene.selectedId||scene.items[0]?.id||'';
+      const select=$('desk-item'),empty=new Option('Selecione um objeto','');empty.disabled=true;select.replaceChildren(empty);for(const it of scene.items){const option=document.createElement('option');option.value=it.id;option.textContent=it.name+(it.id.startsWith('viva-')?' · '+it.id.slice(5):'');select.append(option);}select.value=item?.id||'';this.onSelection?.(item);
     }
     refreshCoat(item){
       const selection=root.MagicEquipment?.coats[item?.kind];
@@ -110,7 +110,7 @@
       return item.description||({papers:'Clique para mudar a cor do papel.',pen:'Clique para despertar o efeito da varinha elemental.',ink:'Tinta escura com reflexos cromáticos breves.',book:'Clique para abrir e fechar.',cloth:'Arraste para organizar a mesa.'}[item.kind])||'Arraste ou clique para interagir.';
     }
     tick(time){if(time-this.lastLife>1000){this.lastLife=time;const item=this.scene.selected();if(item?.kind==='candle')$('object-status').textContent=this.description(item);}}
-    modeChanged(mode){if(this.lastMode===mode)return;this.lastMode=mode;$('inventory-drawer').open=mode!=='ritual';$('inventory-category').value=mode==='potions'?'Poções':mode==='divination'?'Oráculos':'Todos';this.filter();}
+    modeChanged(mode){if(this.lastMode===mode)return;this.lastMode=mode;$('inventory-drawer').open=mode!=='ritual';$('inventory-search').value='';$('inventory-category').value=mode==='potions'?'Poções':mode==='divination'?'Oráculos':'Todos';this.filter();}
   }
   root.VivaControls=VivaControls;
 })(window);

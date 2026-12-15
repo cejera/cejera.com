@@ -77,7 +77,7 @@
       A.p(c,x,y,i%9===0?3:1,1,i%9===0?s.accent:'#9e8b9c');
     }
     const phase=C.phase(dragon.level);
-    root.DragonArt.drawDragon(c,s,273,300,2.85,{phase:phase[1],portrait:true,soft:true,time:0});
+    root.DragonArt.drawDragon(c,s,273,320,3.78,{phase:phase[1],portrait:true,soft:true,time:0});
     letter(c,'SIGILLUM  /  ALA DRACÔNICA',269,67,18,'#e8d4b0');
     letter(c,dragon.name,269,508,40,'#f3e8cd','center',439);
     letter(c,s.name+'  ·  '+s.long,269,552,20,s.accent);

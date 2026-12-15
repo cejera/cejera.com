@@ -6,7 +6,7 @@
   const copy={idle:['ANTES DE ABRIR A TINTA','Quem se senta à mesa?','ESCOLHA A SUA CANETA','Toda caneta tem uma história. A próxima é sua.'],formulate:['UM PAPEL EM BRANCO','Escreva o que pretende.','UMA INTENÇÃO, UM PRIMEIRO TRAÇO','Modo privado: a frase não aparece na geração.'],generation:['A PALAVRA MUDA DE FORMA','Siga o primeiro traço.','A INTENÇÃO ENCONTRA A MATRIZ','Este desenho será a referência para a sua mão.'],draw:['ABRA A TINTA. SOLTE A MÃO.','Encontre o essencial.','SIMPLIFIQUE NO SEU PAPEL','A borda fica reservada para o círculo e a palavra.'],sealing:['O LIMITE TAMBÉM É FORMA','Feche a inscrição.','O CÍRCULO E A PALAVRA','A palavra é decorativa. O traço continua sendo seu.'],gnosis:['CINCO MINUTOS AQUI','Presença, sem pressa.','ACOMPANHE O CÍRCULO NO SEU CONFORTO','A pausa respiratória é opcional. Não force o fôlego.'],charged:['A TINTA CINTILA','Uma passagem se abre.','O SIGILO ESTÁ PRONTO PARA PARTIR','Escolha como o papel vai se desfazer.'],element:['O PAPEL NÃO É PERMANENTE','Escolha a passagem.','ESCOLHA UMA DAS OITO VIAS','Na live, as teclas 1–8 escolhem o elemento.'],destruction:['NADA PARA SEGURAR','Deixe o papel partir.','A FORMA ESTÁ SE DESFAZENDO','A mesa fica. O papel passa.'],complete:['O PERCURSO SE COMPLETA','Feitiço concluído!','UM CICLO SE ENCERRA','O desenho e a intenção foram removidos desta sessão.']};
   let raf=0,previous=0,lastRender=0,lastPhase=-1,lastPercent=-1,lastBreath='',pointer=null,keyboardPen=false,live=false,exporting=false,operation=0,resetPaused=false,lastDrawingSound=0;
   const workspace=new window.AltarWorkspace.Workspace(scene);
-  let viva=null,altarControls=null,gallery=null,magic=null,wing=null,tablePause=false,labelPause=false,penChosen=false;
+  let atelier=null,viva=null,altarControls=null,gallery=null,magic=null,wing=null,tablePause=false,labelPause=false,penChosen=false;
   function duration(){const value=Number($('gnosis-duration').value);return G.GNOSIS_DURATIONS.includes(value)?value:G.GNOSIS_DURATION;}
   function timeLabel(milliseconds){const seconds=Math.ceil(Math.max(0,milliseconds)/1000);return String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');}
   function updateDuration(){if(s.running&&s.stage==='gnosis')return;s.gnosisDuration=duration();const label=timeLabel(s.gnosisDuration);$('start-gnosis').textContent='INICIAR GNOSE · '+label;$('breath-time').textContent=label;if(s.stage==='gnosis'){$('console-kicker').textContent='TEMPO DE GNOSE / '+label;$('screen-count').textContent=label;}stageButton();}
@@ -18,7 +18,7 @@
     const labels={idle:'ESCOLHER NOME E CANETA',formulate:'ESCREVER UMA INTENÇÃO',generation:'IR PARA O PAPEL',draw:'FINALIZAR SIGILO',sealing:'INSCREVENDO A PALAVRA…',gnosis:s.running?'GNOSE EM CURSO · P PARA PAUSAR':'INICIAR GNOSE · 05:00',charged:'A TINTA CINTILA…',element:'DESTRUIR POR '+G.ELEMENTS[s.element].name.toLocaleUpperCase('pt-BR'),destruction:'O PAPEL ESTÁ PARTINDO…',complete:'FAZER OUTRO SIGILO'};
     if(s.stage==='gnosis'&&!s.running)labels.gnosis='INICIAR GNOSE · '+timeLabel(duration());$('stage-action').textContent=labels[s.stage];$('stage-action').disabled=s.paused||['sealing','charged','destruction'].includes(s.stage)||(s.stage==='draw'&&!paper.hasInk())||(s.stage==='gnosis'&&s.running);
   }
-  function privacy(){const privateMode=$('private-mode').checked;$('intention').type=privateMode?'password':'text';$('privacy-badge').textContent=privateMode?'INTENÇÃO PRIVADA':'INTENÇÃO VISÍVEL';$('privacy-badge').classList.toggle('public',!privateMode);if(s.stage==='generation')generationText();}
+  function privacy(){const privateMode=$('private-mode').checked;$('intention').type=privateMode?'password':'text';$('privacy-badge').textContent=privateMode?'INTENÇÃO PRIVADA':'INTENÇÃO VISÍVEL';$('privacy-badge').classList.toggle('public',!privateMode);if(s.stage==='generation')generationText();$('privacy-note').textContent=privateMode?'A frase e as letras ficam ocultas. O sigilo continua visível.':'A frase e a redução ficam visíveis para quem acompanha a tela.';}
   function generationText(){
     const hidden=$('private-mode').checked;$('sequence-title').textContent=hidden?'PROCESSO EM CAMPO FECHADO':'LETRAS / CICLO DE OITO';$('sequence').textContent=hidden?'•••  →  ◈':s.model?.letters.join(' ')||'';$('matrix-note').textContent=hidden?'A INTENÇÃO PERMANECE COM VOCÊ.':s.model?.numbers.join(' · ')||'';$('generation-privacy').textContent=hidden?'A intenção e a sequência de letras estão ocultas.':'Modo público: as letras da redução estão visíveis.';
   }
@@ -54,6 +54,7 @@
     }
     $('pause').disabled=free||['idle','formulate','complete'].includes(s.stage);
     viva?.modeChanged(s.mode);altarControls?.sync(s.mode);candleLabel();stageButton();
+    atelier?.sync();
   }
   function switchDesk(mode){
     if(mode===s.mode||s.stage==='idle'||(!['training','dragons'].includes(mode)&&!workspace.rooms[mode]))return;
@@ -86,6 +87,9 @@
   }
   function loadAltars(data){
     endDrawing();scene.clearMotion();deskPointer=null;clearIntention();
+    $('spell-word').value='';$('presence-warning').hidden=true;
+    for(const key of ['cast-status','magic-status','dragon-status','viva-status'])$(key).textContent='';
+    magic?.training.clear();
     scene.gore=false;$('gore-effects').checked=false;
     s.stage='idle';s.mode=data.active;s.magist=data.name;s.paused=s.mode!=='ritual';
     s.running=false;s.gnosis=0;s.elapsed=0;tablePause=false;
@@ -113,7 +117,7 @@
     if(!['destruction','complete','sealing'].includes(next))audio.cue('step');updateUI();
     if(next==='draw'){drawingControls();if(!live)$('drawing').focus({preventScroll:true});}return true;
   }
-  function selectPen(index){s.pen=index;s.element=index;scene.setPen(index);document.querySelectorAll('.pen-card[data-pen]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));$('pen-description').textContent=G.PENS[index].name+' / '+G.ELEMENTS[index].name+'. '+G.PENS[index].detail;altarControls?.selectPen(index);magic?.setTheme(index);audio.cue('confirm');}
+  function selectPen(index){s.pen=index;s.element=index;scene.setPen(index);document.querySelectorAll('.pen-card[data-pen]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));$('pen-description').textContent=G.PENS[index].name+' / '+G.ELEMENTS[index].name+'. '+G.PENS[index].detail;altarControls?.selectPen(index);magic?.setTheme(index);atelier?.preview();audio.cue('confirm');}
   G.PENS.forEach((pen,index)=>{const b=document.createElement('button');b.type='button';b.className='pen-card';b.dataset.pen=String(index);b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',`${pen.name}, elemento ${G.ELEMENTS[index].name}`);const c=document.createElement('canvas');c.width=48;c.height=120;c.setAttribute('aria-hidden','true');window.RitualGraphics.pen(c,index);const span=document.createElement('span');span.textContent=G.ELEMENTS[index].name.toLocaleUpperCase('pt-BR');b.append(c,span);b.addEventListener('click',()=>{if(s.stage==='idle'){penChosen=true;selectPen(index);$('setup-error').hidden=true;}});$('pens').append(b);});
   {const b=document.createElement('button');b.type='button';b.disabled=true;b.className='pen-card';b.setAttribute('aria-label','Caneta misteriosa bloqueada. Em breve.');b.title='Em breve';const c=document.createElement('canvas');c.width=48;c.height=120;window.RitualGraphics.pen(c,8,true);const span=document.createElement('span');span.textContent='EM BREVE';b.append(c,span);$('pens').append(b);}
   G.ELEMENTS.forEach((e,index)=>{
@@ -137,7 +141,7 @@
   world.setAttribute('aria-describedby','desk-help');
   function worldPoint(event){const box=world.getBoundingClientRect(),cover=getComputedStyle(world).objectFit==='cover';if(cover){const scale=Math.max(box.width/640,box.height/360);return {x:(event.clientX-box.left-(box.width-640*scale)/2)/scale,y:(event.clientY-box.top-(box.height-360*scale)/2)/scale};}return {x:(event.clientX-box.left)/box.width*640,y:(event.clientY-box.top)/box.height*360};}
   function candleLabel(){const name=window.RitualGraphics.CANDLES[scene.candleColor].name;$('candle-color').textContent='VELA: '+name;return name;}
-  function deskResult(result){if(!result)return;viva?.handleResult(result);if(result.clicked)candleLabel();$('desk-help').textContent=scene.notice||result.name+(result.moved?' reposicionado.':' reage ao toque.');audio.cue('confirm');announce($('desk-help').textContent);}
+  function deskResult(result){if(!result)return;if(wing?.owner){wing.unsaved=true;wing.syncUnload();}viva?.handleResult(result);if(result.clicked)candleLabel();$('desk-help').textContent=scene.notice||result.name+(result.moved?' reposicionado.':' reage ao toque.');audio.cue('confirm');announce($('desk-help').textContent);}
   world.addEventListener('pointerdown',event=>{
     if(!s.ready||s.stage==='idle'||(s.paused&&s.mode==='ritual')||event.button!==0||deskPointer!==null)return;
     const point=worldPoint(event);
@@ -148,7 +152,7 @@
     scene.notice='';const id=scene.beginDrag(point);if(!id)return;viva?.refresh();event.preventDefault();deskPointer=event.pointerId;world.setPointerCapture(deskPointer);world.style.cursor='grabbing';
   });
   world.addEventListener('pointermove',event=>{const point=worldPoint(event);if(deskPointer===event.pointerId)scene.dragTo(point);else if(deskPointer===null)world.style.cursor=scene.trashAt(point)?'pointer':scene.itemAt(point)?'grab':'default';});
-  function endDesk(event){if(deskPointer===null)return;const result=scene.endDrag(event.type!=='pointerup');deskPointer=null;world.style.cursor='grab';deskResult(result);}
+  function endDesk(event){if(deskPointer!==event.pointerId)return;const result=scene.endDrag(event.type!=='pointerup');deskPointer=null;world.style.cursor='grab';deskResult(result);}
   for(const type of ['pointerup','pointercancel','lostpointercapture'])world.addEventListener(type,endDesk);
   $('desk-item').addEventListener('change',()=>{scene.selectedId=$('desk-item').value;viva?.refresh();});
   $('candle-color').addEventListener('click',()=>{scene.cycleCandle();candleLabel();announce('Cor da vela: '+window.RitualGraphics.CANDLES[scene.candleColor].name);audio.cue('confirm');});
@@ -169,13 +173,13 @@
   function destroy(){if(s.stage==='element'&&!s.paused){audio.unlock();transition('destruction');}}$('destroy').addEventListener('click',destroy);
   function pause(value){if(s.mode!=='ritual')return;scene.endDrag(true);deskPointer=null;if(['idle','formulate','complete'].includes(s.stage))return;endDrawing();s.paused=value;audio.stop();$('pause').textContent=value?'CONTINUAR':'PAUSAR';$('pause-overlay').hidden=!value;stageButton();announce(value?'Ritual em pausa.':'Ritual retomado.');if(value)$('resume').focus({preventScroll:true});}
   $('pause').addEventListener('click',()=>pause(!s.paused));$('resume').addEventListener('click',()=>{pause(false);audio.unlock();});
-  function liveMode(value){live=value;document.body.classList.toggle('is-stage',value);$('stage-mode').setAttribute('aria-pressed',String(value));$('stage-mode').textContent=value?'SAIR DA LIVE':'MODO LIVE';$('leave-stage').hidden=!value;$('stage-controls').hidden=!value;stageButton();if(value)scrollTo(0,0);}
+  function liveMode(value){if(value&&(s.stage==='idle'||['dragons','training'].includes(s.mode)))return;live=value;document.body.classList.toggle('is-stage',value);$('stage-mode').setAttribute('aria-pressed',String(value));$('stage-mode').textContent=value?'SAIR DA LIVE':'MODO LIVE';$('leave-stage').hidden=!value;$('stage-controls').hidden=!value;stageButton();if(value)scrollTo(0,0);}
   $('stage-mode').addEventListener('click',()=>liveMode(!live));$('leave-stage').addEventListener('click',()=>liveMode(false));
   $('stage-action').addEventListener('click',()=>{if(s.mode!=='ritual'){switchDesk('ritual');return;}if(['idle','formulate'].includes(s.stage)){liveMode(false);$(s.stage==='idle'?'magist':'intention').focus();}else if(s.stage==='generation')transition('draw');else if(s.stage==='draw')finishDrawing();else if(s.stage==='gnosis')startGnosis();else if(s.stage==='element')destroy();else if(s.stage==='complete')another();});
   $('fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else{liveMode(true);await document.documentElement.requestFullscreen();}}catch{announce('Tela cheia indisponível. O modo live continua disponível.');}});
   async function sound(){const next=!audio.enabled;if(next&&!await audio.unlock()){announce('Áudio indisponível. O jogo continua sem som.');return;}audio.setEnabled(next);$('sound').textContent=next?'SOM ON':'SOM OFF';$('sound').setAttribute('aria-pressed',String(next));if(next)audio.cue('confirm');}
   $('sound').addEventListener('click',sound);$('volume').addEventListener('input',()=>audio.setVolume(Number($('volume').value)/100));$('ambient').addEventListener('change',()=>{audio.ambient=$('ambient').checked;audio.stop();});
-  function soft(value){s.soft=value;$('soft-effects').checked=value;$('training-soft').checked=value;document.body.classList.toggle('soft-effects',value);}$('soft-effects').addEventListener('change',()=>soft($('soft-effects').checked));$('training-soft').addEventListener('change',()=>soft($('training-soft').checked));motion.addEventListener('change',e=>soft(e.matches));
+  function soft(value){s.soft=value;$('dragon-soft').checked=value;$('soft-effects').checked=value;$('training-soft').checked=value;document.body.classList.toggle('soft-effects',value);}$('soft-effects').addEventListener('change',()=>soft($('soft-effects').checked));$('training-soft').addEventListener('change',()=>soft($('training-soft').checked));motion.addEventListener('change',e=>soft(e.matches));
   function another(){if(s.mode!=='ritual'){workspace.switchTo('ritual');s.mode='ritual';}clearIntention();s.paused=false;s.running=false;s.gnosis=0;paper.tool='pen';selectTool('pen');if(s.stage==='complete'){transition('formulate');updatePaper('idle');}else{s.stage='idle';s.elapsed=0;updatePaper('idle');updateUI();}liveMode(false);$(s.stage==='idle'?'magist':'intention').focus({preventScroll:true});}
   $('new-ritual').addEventListener('click',another);
   $('reset').addEventListener('click',()=>{if(s.mode!=='ritual')switchDesk('ritual');if(['idle','formulate','complete'].includes(s.stage)){s.stage='idle';another();return;}resetPaused=s.paused;pause(true);$('reset-dialog').showModal();$('cancel-reset').focus();});
@@ -190,7 +194,7 @@
   });
   function inputTarget(e){return e?.matches('input,textarea,select,[contenteditable=true]');}
   document.addEventListener('keydown',event=>{
-    if(document.querySelector('dialog[open]')||inputTarget(event.target)||event.altKey)return;const key=event.key.toLowerCase();
+    if(event.defaultPrevented||document.querySelector('dialog[open]')||inputTarget(event.target)||event.altKey)return;const key=event.key.toLowerCase();
     if(s.stage==='draw'&&document.activeElement===$('drawing')&&!s.paused){
       if(['arrowup','arrowdown','arrowleft','arrowright'].includes(key)){event.preventDefault();const step=event.shiftKey?10:3;s.cursor.active=true;const q=paper.limited({x:s.cursor.x+(key==='arrowright'?step:key==='arrowleft'?-step:0),y:s.cursor.y+(key==='arrowdown'?step:key==='arrowup'?-step:0)});s.cursor.x=q.x;s.cursor.y=q.y;if(keyboardPen){paper.move(q);}return;}
       if(key===' '){event.preventDefault();if(!event.repeat){s.cursor.active=true;keyboardPen=paper.begin(s.cursor);}return;}
@@ -202,7 +206,8 @@
   document.addEventListener('visibilitychange',()=>{if(document.hidden){pause(true);cancelAnimationFrame(raf);raf=0;audio.suspend();}else if(s.ready&&!raf){previous=0;raf=requestAnimationFrame(frame);}});
   window.addEventListener('pagehide',()=>{cancelAnimationFrame(raf);raf=0;audio.suspend();clearIntention();if(workspace.current&&s.mode!=='ritual')workspace.switchTo('ritual');s.mode='ritual';s.stage='idle';s.paused=false;s.running=false;updateUI();});window.addEventListener('pageshow',()=>{if(s.ready&&!raf&&!document.hidden){previous=0;raf=requestAnimationFrame(frame);}});
   function frame(now){
-    if(document.hidden){raf=0;return;}raf=requestAnimationFrame(frame);const dt=previous?Math.max(0,now-previous):0;previous=now;
+    if(document.hidden){raf=0;return;}raf=requestAnimationFrame(frame);
+    if(s.stage==='idle'&&!document.querySelector('.setup-appearance').open){previous=now;return;}const dt=previous?Math.max(0,now-previous):0;previous=now;
     if(!s.paused||s.mode!=='ritual')s.time+=dt;
     if(!s.paused&&s.mode==='ritual'){s.elapsed+=dt;
       if(s.stage==='generation'){
@@ -221,10 +226,10 @@
     if(paper.setInkColor(window.VivaData.inkColor(s.time))&&s.mode==='ritual'&&!['generation','destruction','complete','sealing'].includes(s.stage))updatePaper();
     viva?.tick(s.time);
     if(!['training','dragons'].includes(s.mode))scene.render({stage:s.mode!=='ritual'?'free':s.stage,time:s.time,elapsed:s.elapsed,soft:s.soft,element:s.element,cursor:s.cursor,gnosis:s.gnosis,breathMode:$('breath-mode').value,vision:$('vision').value,progress:s.stage==='destruction'?G.clamp(s.elapsed/G.ELEMENTS[s.element].duration):s.stage==='charged'?G.clamp(s.elapsed/1800):0});
-    if(s.stage!=='idle')magic?.refresh(s.time,s.soft);
+    if(s.stage!=='idle')magic?.refresh(s.time,s.soft);else if(document.querySelector('.setup-appearance').open)atelier?.drawPreview();
   }
   selectPen(0);document.querySelector('[data-pen="0"]').setAttribute('aria-pressed','false');privacy();updateUI();soft(motion.matches);
-  Promise.all([R.loadAssets(),scene.load(),paper.load(),document.fonts.load('400 16px "Source Code Pro"'),document.fonts.load('600 16px "Source Code Pro"'),document.fonts.load('16px "STIX Two Math"'),document.fonts.ready]).then(()=>{
+  Promise.all([...document.querySelectorAll('[id^=texture-]')].map(img=>img.decode()).concat([R.loadAssets(),scene.load(),paper.load(),document.fonts.load('400 16px "Source Code Pro"'),document.fonts.load('600 16px "Source Code Pro"'),document.fonts.load('16px "STIX Two Math"'),document.fonts.ready])).then(()=>{
     scene.prepare();
     viva=new window.VivaControls(scene,paper,audio,{
       state:()=>s,mode:switchDesk,paperColor:choosePaper,openBook:()=>altarControls.openBook(),
@@ -269,8 +274,18 @@
       scene.gore=$('gore-effects').checked;
       scene.emit(scene.gore?'Gore estilizado ligado nesta sessão.':'Gore desligado.');
     });
-    updatePaper('idle');altarControls.previewSetup();s.ready=true;applyDeskMode();
-    $('enter-table').disabled=false;$('enter-table').textContent='ABRIR OS ALTARES';
+    updatePaper('idle');
+    altarControls.previewSetup();
+    atelier=window.SigillumAtelier({
+      scene,wing,viva,state:s,worldPoint,switchDesk,liveMode,
+      cancelDrag(){
+        scene.endDrag(true);
+        if(deskPointer!==null&&world.hasPointerCapture(deskPointer))world.releasePointerCapture(deskPointer);
+        deskPointer=null;world.style.cursor='grab';
+      }
+    });
+    s.ready=true;applyDeskMode();
+    $('enter-table').disabled=false;$('enter-table').textContent='Entrar nos altares';
     if(!document.hidden&&!raf)raf=requestAnimationFrame(frame);
   }).catch(error=>{$('setup-error').textContent=error.message;$('setup-error').hidden=false;$('enter-table').textContent='ALTARES INDISPONÍVEIS';});
 })();

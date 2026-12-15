@@ -24,7 +24,7 @@
   const EDGE_MARKS=[[43,85],[586,79],[596,283],[46,292]];
 
   const PALETTES={
-    wood:{ground:'#292929',low:'#1b1b1b',mid:'#363636',line:'#424242',high:'#555555',edge:'#555555',front:'#171717'},
+    wood:{ground:'#493040',low:'#291828',mid:'#5c3944',line:'#774551',high:'#aa6c58',edge:'#80504a',front:'#2d1929'},
     marble:{ground:'#aaa6a2',low:'#77777b',mid:'#989399',line:'#c6c1b7',high:'#ebe5d8',edge:'#c2bdb4',front:'#666367'},
     gold:{ground:'#8e6a36',low:'#48351f',mid:'#7c582e',line:'#a87b3c',high:'#d9b471',edge:'#ba8c42',front:'#5c4326'},
     'black-stone':{ground:'#303137',low:'#1b1d22',mid:'#373940',line:'#484b53',high:'#60636b',edge:'#656772',front:'#22242b'}
@@ -95,7 +95,14 @@
         stroke(ctx,[[x,y+offset],[x+width,y+offset-1]],palette.mid);
       }
     }
-    grain(ctx,palette,random,300);
+    for(let i=0;i<310;i++){
+      const x=16+random()*580,y=64+random()*240;
+      const w=9+random()*64;
+      ctx.globalAlpha=.15+random()*.32;
+      stroke(ctx,[[x,y],[x+w*.37,y+1],[x+w*.66,y-.5],[x+w,y-1]],i%3?palette.line:palette.low);
+    }
+    ctx.globalAlpha=1;
+    grain(ctx,palette,random,410);
   }
 
   function drawMarble(ctx,palette,random){
@@ -186,8 +193,24 @@
     if(material.id==='marble')drawMarble(ctx,palette,random);
     if(material.id==='gold')drawGold(ctx,palette,random);
     if(material.id==='black-stone')drawStone(ctx,palette,random);
+    const shadow=ctx.createRadialGradient(320,173,70,320,185,356);
+    shadow.addColorStop(0,'#fff1b605');shadow.addColorStop(1,'#10091d7a');
+    ctx.fillStyle=shadow;ctx.fillRect(0,0,640,360);
     ctx.restore();
     polygon(ctx,FRONT,palette.front);
+    const rim=[[43,73],[590,68],[613,104],[598,294],[40,301],[27,111],[43,73]];
+    stroke(ctx,rim,'#332031',3);
+    stroke(ctx,rim,'#c08d57',1);
+    for(const [x,y,sign] of [[47,79,1],[587,74,-1],[46,295,1],[592,288,-1]]){
+      const dy=y>190?-1:1;
+      stroke(ctx,[[x+sign*28,y],[x+sign*10,y],[x,y+9*dy],[x,y+20*dy]],'#a97953',2);
+      polygon(ctx,[[x+sign*13,y+dy*5],[x+sign*17,y+dy*10],[x+sign*13,y+dy*15],[x+sign*9,y+dy*10]],'#cc975e');
+      dot(ctx,x+sign*13-1,y+dy*10-2,2,3,'#f2d798');
+    }
+    for(let x=45;x<608;x+=17){
+      const y=321-Math.round(x/80);
+      dot(ctx,x-1,y,4,3,'#180f1b');dot(ctx,x,y,2,1,'#ac724c');
+    }
     stroke(ctx,[[31,333],[609,326]],palette.mid,2);
     if(material.id!=='wood')stroke(ctx,[[35,314],[608,306]],palette.high,1);
     ctx.restore();

@@ -32,19 +32,5 @@
     A.poly(ctx,[xy(-3,-14),xy(6,-9),xy(3,4),xy(-11,5),xy(-8,-7)],'#fff3ed');ctx.restore();
     A.line(ctx,x-4*large,y+14*large,x+4*large,y+5*large,'#494054',Math.max(1,large));
   }
-  function draw(ctx,x,y,tool,scale=1,time=0,soft=true){
-    if(!tool)return;
-    const color=lookup(woods,tool.wood)?.[2]||woods[0][2],stone=lookup(stones,tool.gem);
-    const staff=tool.kind==='staff';
-    const length=staff?83:54;
-    ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);ctx.rotate(staff?.36:.58);
-    A.line(ctx,0,10,0,-length,'#30252b',staff?10:6);
-    A.line(ctx,0,8,0,-length,color,staff?7:4);
-    A.line(ctx,-2,7,-2,-length+9,'#bda37c',1);
-    for(let i=0;i<(staff?5:3);i++)A.line(ctx,-3,-5-i*4,3,-7-i*4,'#d3b883',2);
-    if(stone){A.poly(ctx,[[-5,-length+5],[6,-length+5],[9,-length-6],[-9,-length-6]],'#ad8957');gem(ctx,0,-length-10,stone[2],staff?.71:.49);
-      if(!soft&&(Math.floor(time/200)%7===1))A.star(ctx,5,-length-16,3,'#f9e7d4');}
-    ctx.restore();
-  }
-  root.MagicEquipment={woods,stones,coats,lookup,sanitize,gem,draw};
+  root.MagicEquipment={woods,stones,coats,lookup,sanitize,gem};
 })(window);
