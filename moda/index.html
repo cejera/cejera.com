@@ -451,7 +451,23 @@
             box-shadow: var(--shadow-hover);
         }
 
-        .produto-card.esgotado {
+        .colecoes-section .produto-card {
+            display: grid;
+            grid-template-rows: auto 1fr;
+        }
+
+        .colecoes-section .produto-info {
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+        }
+
+        .produto-info .collection-status {
+            justify-self: start;
+            text-align: center;
+            text-wrap: balance;
+        }
+
+        .produto-card.esgotado .carrossel-container {
             opacity: 0.8;
         }
 
@@ -1523,7 +1539,7 @@
                     <h2 id="studio-invite-title">CONHEÇA O ESTÚDIO Cejera #01</h2>
                     <p>Conheça o espaço onde as coleções, identidades e ideias da Cejera ganham corpo. Visitas são combinadas diretamente para que a experiência não pareça atendimento de balcão.</p>
                     <p class="studio-invite__location">AV. ÂNGELO CALAFIORI, 724A // MOCOQUINHA // SÃO SEBASTIÃO DO PARAÍSO, MG // 37957-118</p>
-                    <p>A coleção <span class="highlight">AKA</span> está em <span class="highlight">PRÉ-VENDA</span>. Confirme sua visita para combinar o melhor horário e conhecer as peças de perto.</p>
+                    <p>O lançamento da coleção <span class="highlight">AKA</span> está previsto para <span class="highlight">2027</span>. Confirme sua visita para combinar o melhor horário e conhecer as peças de perto.</p>
                     <div class="studio-invite__actions">
                         <a href="https://wa.me/5535999286246?text=Ol%C3%A1%2C%20Cejera!%20Quero%20confirmar%20uma%20visita%20ao%20est%C3%BAdio%20e%20receber%20a%20localiza%C3%A7%C3%A3o." target="_blank" rel="noopener noreferrer" class="btn-estudio">
                             <svg class="brand-icon brand-icon--whatsapp" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/cejera-brands-v2.svg#whatsapp"></use></svg>
@@ -1571,9 +1587,9 @@
                             Edição limitada • uma peça, um momento, uma estrela. (Parte do projeto <a href="/supernova/" style="font-weight: bold;">SUPERNOVA</a>)
                         </p>
                         <div class="produto-preco" style="justify-content: center;">
-                            <span class="preco-atual">R$99,90</span>
+                            <span class="preco-atual">R$77,70</span>
                         </div>
-                        <a href="https://wa.me/5535999286246?text=Olá, Cejera! Quero a Supernova Tee (R$99,90)." class="btn produto-btn" target="_blank" rel="noopener noreferrer">
+                        <a href="https://wa.me/5535999286246?text=Olá, Cejera! Quero a Supernova Tee (R$77,70)." class="btn produto-btn" target="_blank" rel="noopener noreferrer">
                             <svg class="brand-icon brand-icon--whatsapp" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/cejera-brands-v2.svg#whatsapp"></use></svg> Garantir a minha
                         </a>
                     </div>
@@ -1602,9 +1618,9 @@
                             <h3 class="produto-nome">Arcano VII - A Cereja</h3>
                             <p class="produto-descricao">Camiseta oversized. Nas costas, uma carta de tarot exclusiva com o Arcano VII “A Cereja”.</p>
                             <div class="produto-preco">
-                                <span class="preco-atual">R$99,90</span>
+                                <span class="preco-atual">R$77,70</span>
                             </div>
-                            <a href="https://wa.me/5535999286246?text=Olá, Cejera! Quero a camiseta Arcano VII - A Cereja (R$99,90)." class="btn produto-btn" target="_blank" rel="noopener noreferrer">
+                            <a href="https://wa.me/5535999286246?text=Olá, Cejera! Quero a camiseta Arcano VII - A Cereja (R$77,70)." class="btn produto-btn" target="_blank" rel="noopener noreferrer">
                                 <svg class="brand-icon brand-icon--whatsapp" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/cejera-brands-v2.svg#whatsapp"></use></svg> Pedir via WhatsApp
                             </a>
                         </div>
@@ -1622,9 +1638,9 @@
                             <h3 class="produto-nome">Constelação de Cereja</h3>
                             <p class="produto-descricao">Mapa estelar que forma uma cereja brilhante. Oversized e astronômico.</p>
                             <div class="produto-preco">
-                                <span class="preco-atual">R$99,90</span>
+                                <span class="preco-atual">R$77,70</span>
                             </div>
-                            <a href="https://wa.me/5535999286246?text=Olá, Cejera! Quero a camiseta Constelação de Cereja (R$99,90)." class="btn produto-btn" target="_blank" rel="noopener noreferrer">
+                            <a href="https://wa.me/5535999286246?text=Olá, Cejera! Quero a camiseta Constelação de Cereja (R$77,70)." class="btn produto-btn" target="_blank" rel="noopener noreferrer">
                                 <svg class="brand-icon brand-icon--whatsapp" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/cejera-brands-v2.svg#whatsapp"></use></svg> Pedir via WhatsApp
                             </a>
                         </div>
@@ -1642,9 +1658,9 @@
                             <h3 class="produto-nome">Supergigante Vermelha</h3>
                             <p class="produto-descricao">Cereja gigante como uma estrela prestes a explodir. Estampa dramática nas costas.</p>
                             <div class="produto-preco">
-                                <span class="preco-atual">R$99,90</span>
+                                <span class="preco-atual">R$77,70</span>
                             </div>
-                            <a href="https://wa.me/5535999286246?text=Olá, Cejera! Quero a camiseta Supergigante Vermelha (R$99,90)." class="btn produto-btn" target="_blank" rel="noopener noreferrer">
+                            <a href="https://wa.me/5535999286246?text=Olá, Cejera! Quero a camiseta Supergigante Vermelha (R$77,70)." class="btn produto-btn" target="_blank" rel="noopener noreferrer">
                                 <svg class="brand-icon brand-icon--whatsapp" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/cejera-brands-v2.svg#whatsapp"></use></svg> Pedir via WhatsApp
                             </a>
                         </div>
@@ -1681,7 +1697,7 @@
                                 <strong>• Pequena (peito esquerdo)</strong>
                             </p>
                             <div class="produto-preco">
-                                <span class="preco-atual">R$99,90</span>
+                                <span class="preco-atual">R$77,70</span>
                             </div>
                             <a href="https://wa.me/5535999286246?text=Olá! Quero a camiseta BRASIL - Verde. Vou escolher a variação de estampa no chat. (Grande no peito, Grande nas costas ou Pequena peito esquerdo)" class="btn btn-brasil produto-btn" target="_blank" rel="noopener noreferrer">
                                 <svg class="brand-icon brand-icon--whatsapp" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/cejera-brands-v2.svg#whatsapp"></use></svg> Pedir via WhatsApp
@@ -1706,7 +1722,7 @@
                                 <strong style="color: var(--blue);">• Pequena (peito esquerdo)</strong>
                             </p>
                             <div class="produto-preco">
-                                <span class="preco-atual">R$99,90</span>
+                                <span class="preco-atual">R$77,70</span>
                             </div>
                             <a href="https://wa.me/5535999286246?text=Olá! Quero a camiseta BRASIL - Azul. Vou escolher a variação de estampa no chat. (Grande no peito, Grande nas costas ou Pequena peito esquerdo)" class="btn btn-brasil produto-btn" target="_blank" rel="noopener noreferrer">
                                 <svg class="brand-icon brand-icon--whatsapp" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/cejera-brands-v2.svg#whatsapp"></use></svg> Pedir via WhatsApp
@@ -1725,55 +1741,40 @@
             <div class="collection-header">
                 <h2 class="collection-title">ROT</h2>
                 <p class="collection-subtitle">"Oi, eu sou o Rot! x_x" - Disse Rot. Rot não aparenta ser muito amigável, mas ele é bem legal.</p>
-                <span class="collection-status collection-status--available">JÁ DISPONÍVEL! PEÇA AGORA!</span>
+                <span class="collection-status">MOLETONS ESGOTADOS</span>
             </div>
             <div class="produtos-grid">
-                <article class="produto-card">
+                <article class="produto-card esgotado">
                     <div class="carrossel-container">
                         <div class="carrossel-slides"><div class="carrossel-slide"><img src="moletom-rot-preto.webp" alt="Moletom Preto Rot" class="produto-imagem" loading="lazy" decoding="async"></div></div>
-                        <span class="produto-badge produto-badge--lancamento">— ROT</span>
+                        <span class="produto-badge produto-badge--esgotado">— ROT</span>
                     </div>
                     <div class="produto-info">
                         <h3 class="produto-nome">Moletom Preto Rot (sem capuz)</h3>
                         <p class="produto-descricao">Moletom de alta qualidade, corte moderno e design exclusivo da coleção ROT.</p>
-                        <div class="produto-preco">
-                            <span class="preco-antigo">R$199,80</span>
-                            <span class="preco-atual">R$179,82</span>
-                            <span class="desconto">10%</span>
-                        </div>
-                        <a href="https://wa.me/5535999286246?text=Olá, Cejera! Gostaria de solicitar um Moletom Preto Rot." class="btn produto-btn" target="_blank" rel="noopener noreferrer"><svg class="brand-icon brand-icon--whatsapp" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/cejera-brands-v2.svg#whatsapp"></use></svg> Pedir</a>
+                        <button type="button" class="btn produto-btn btn-disabled" disabled>ESGOTADO</button>
                     </div>
                 </article>
-                <article class="produto-card">
+                <article class="produto-card esgotado">
                     <div class="carrossel-container">
                         <div class="carrossel-slides"><div class="carrossel-slide"><img src="moletom-rot-branco.webp" alt="Moletom Branco Rot" class="produto-imagem" loading="lazy" decoding="async"></div></div>
-                        <span class="produto-badge produto-badge--lancamento">— ROT</span>
+                        <span class="produto-badge produto-badge--esgotado">— ROT</span>
                     </div>
                     <div class="produto-info">
                         <h3 class="produto-nome">Moletom Branco Rot (com capuz)</h3>
                         <p class="produto-descricao">Moletom com capuz, design exclusivo ROT. Conforto e estilo em uma peça única.</p>
-                        <div class="produto-preco">
-                            <span class="preco-antigo">R$199,80</span>
-                            <span class="preco-atual">R$179,82</span>
-                            <span class="desconto">10%</span>
-                        </div>
-                        <a href="https://wa.me/5535999286246?text=Olá, Cejera! Gostaria de solicitar um Moletom Branco Rot." class="btn produto-btn" target="_blank" rel="noopener noreferrer"><svg class="brand-icon brand-icon--whatsapp" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/cejera-brands-v2.svg#whatsapp"></use></svg> Pedir</a>
+                        <button type="button" class="btn produto-btn btn-disabled" disabled>ESGOTADO</button>
                     </div>
                 </article>
-                <article class="produto-card">
+                <article class="produto-card esgotado">
                     <div class="carrossel-container">
                         <div class="carrossel-slides"><div class="carrossel-slide"><img src="moletom-rot-vermelho.webp" alt="Moletom Vermelho Rot" class="produto-imagem" loading="lazy" decoding="async"></div></div>
-                        <span class="produto-badge produto-badge--lancamento">— ROT</span>
+                        <span class="produto-badge produto-badge--esgotado">— ROT</span>
                     </div>
                     <div class="produto-info">
                         <h3 class="produto-nome">Moletom Vermelho Rot (com capuz)</h3>
                         <p class="produto-descricao">Moletom vermelho com capuz e estampa "Olá mundo_". Design exclusivo e atitude.</p>
-                        <div class="produto-preco">
-                            <span class="preco-antigo">R$199,80</span>
-                            <span class="preco-atual">R$179,82</span>
-                            <span class="desconto">10%</span>
-                        </div>
-                        <a href="https://wa.me/5535999286246?text=Olá, Cejera! Gostaria de solicitar um Moletom Vermelho Rot." class="btn produto-btn" target="_blank" rel="noopener noreferrer"><svg class="brand-icon brand-icon--whatsapp" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/cejera-brands-v2.svg#whatsapp"></use></svg> Pedir</a>
+                        <button type="button" class="btn produto-btn btn-disabled" disabled>ESGOTADO</button>
                     </div>
                 </article>
             </div>
@@ -1784,11 +1785,11 @@
             <div class="collection-header">
                 <h2 class="collection-title">BAZIKA</h2>
                 <p class="collection-subtitle">O básico que funciona (para causar impacto)</p>
-                <span class="collection-status collection-status--available">LANÇAMENTO: JÁ DISPONÍVEL!</span>
+                <span class="collection-status">COLEÇÃO ESGOTADA</span>
             </div>
 
             <div class="produtos-grid">
-                <article class="produto-card">
+                <article class="produto-card esgotado">
                     <div class="carrossel-container" id="carrossel-camiseta-bazika">
                         <div class="carrossel-slides">
                             <div class="carrossel-slide"><img src="Camiseta+Preta.webp" alt="Camiseta Bazika - Preta" class="produto-imagem" loading="lazy" decoding="async"></div>
@@ -1802,23 +1803,16 @@
                             <span class="indicador" data-slide="1"></span>
                             <span class="indicador" data-slide="2"></span>
                         </div>
-                        <span class="produto-badge produto-badge--lancamento">— BAZIKA</span>
+                        <span class="produto-badge produto-badge--esgotado">— BAZIKA</span>
                     </div>
                     <div class="produto-info">
                         <h3 class="produto-nome">Camiseta Bazika</h3>
-                        <p class="produto-descricao">Disponível em preto, vermelho e branco. Algodão premium, corte regular.</p>
-                        <div class="produto-preco">
-                            <span class="preco-antigo">R$99,80</span>
-                            <span class="preco-atual">R$49,90</span>
-                            <span class="desconto">50%</span>
-                        </div>
-                        <a href="https://wa.me/5535999286246?text=Olá, Cejera! Gostaria de solicitar uma Camiseta Bazika." class="btn produto-btn" target="_blank" rel="noopener noreferrer">
-                            <svg class="brand-icon brand-icon--whatsapp" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/cejera-brands-v2.svg#whatsapp"></use></svg> Pedir via WhatsApp
-                        </a>
+                        <p class="produto-descricao">Camiseta de algodão premium com corte regular nas cores preta, vermelha e branca.</p>
+                        <button type="button" class="btn produto-btn btn-disabled" disabled>ESGOTADA</button>
                     </div>
                 </article>
 
-                <article class="produto-card">
+                <article class="produto-card esgotado">
                     <div class="carrossel-container" id="carrossel-calca-cargo">
                         <div class="carrossel-slides">
                             <div class="carrossel-slide"><img src="calca-bazika1.webp" alt="Calça Cargo Bazika - Areia" class="produto-imagem" loading="lazy" decoding="async"></div>
@@ -1832,23 +1826,16 @@
                             <span class="indicador" data-slide="1"></span>
                             <span class="indicador" data-slide="2"></span>
                         </div>
-                        <span class="produto-badge produto-badge--lancamento">— BAZIKA</span>
+                        <span class="produto-badge produto-badge--esgotado">— BAZIKA</span>
                     </div>
                     <div class="produto-info">
                         <h3 class="produto-nome">Calça Bazika Cargo</h3>
                         <p class="produto-descricao">Modelo cargo com 3 cores: Areia, Cinza e Preto. Conforto, estilo e muitos bolsos.</p>
-                        <div class="produto-preco">
-                            <span class="preco-antigo">R$239,80</span>
-                            <span class="preco-atual">R$119,90</span>
-                            <span class="desconto">50%</span>
-                        </div>
-                        <a href="https://wa.me/5535999286246?text=Olá, Cejera! Gostaria de solicitar a Calça Bazika Cargo." class="btn produto-btn" target="_blank" rel="noopener noreferrer">
-                            <svg class="brand-icon brand-icon--whatsapp" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/cejera-brands-v2.svg#whatsapp"></use></svg> Pedir via WhatsApp
-                        </a>
+                        <button type="button" class="btn produto-btn btn-disabled" disabled>ESGOTADA</button>
                     </div>
                 </article>
 
-                <article class="produto-card">
+                <article class="produto-card esgotado">
                     <div class="carrossel-container" id="carrossel-corta-vento-bazika">
                         <div class="carrossel-slides">
                             <div class="carrossel-slide"><img src="Corta-vento+Preto.webp" alt="Corta-vento Bazika - Preto" class="produto-imagem" loading="lazy" decoding="async"></div>
@@ -1862,30 +1849,23 @@
                             <span class="indicador" data-slide="1"></span>
                             <span class="indicador" data-slide="2"></span>
                         </div>
-                        <span class="produto-badge produto-badge--lancamento">— BAZIKA</span>
+                        <span class="produto-badge produto-badge--esgotado">— BAZIKA</span>
                     </div>
                     <div class="produto-info">
                         <h3 class="produto-nome">Corta-vento Bazika</h3>
-                        <p class="produto-descricao">Disponível em preto, vermelho e branco. Leve, resistente e estiloso.</p>
-                        <div class="produto-preco">
-                            <span class="preco-antigo">R$299,80</span>
-                            <span class="preco-atual">R$149,90</span>
-                            <span class="desconto">50%</span>
-                        </div>
-                        <a href="https://wa.me/5535999286246?text=Olá, Cejera! Gostaria de solicitar o Corta-vento Bazika." class="btn produto-btn" target="_blank" rel="noopener noreferrer">
-                            <svg class="brand-icon brand-icon--whatsapp" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/cejera-brands-v2.svg#whatsapp"></use></svg> Pedir via WhatsApp
-                        </a>
+                        <p class="produto-descricao">Leve e resistente, nas cores preta, vermelha e branca.</p>
+                        <button type="button" class="btn produto-btn btn-disabled" disabled>ESGOTADO</button>
                     </div>
                 </article>
             </div>
         </section>
 
-        <!-- Coleção AKA - PRÉ-VENDA -->
+        <!-- Coleção AKA -->
         <section class="colecoes-section container" id="aka">
             <div class="collection-header">
                 <h2 class="collection-title">AKA</h2>
                 <p class="collection-subtitle">Feita pra quem também é conhecido como.</p>
-                <span class="collection-status collection-status--available">PRÉ-VENDA — LANÇAMENTO PREVISTO: DEZEMBRO/2026</span>
+                <span class="collection-status collection-status--soon">LANÇAMENTO PREVISTO PARA 2027</span>
             </div>
             <div class="produtos-grid">
                 <article class="produto-card">
@@ -1905,13 +1885,8 @@
                     </div>
                     <div class="produto-info">
                         <h3 class="produto-nome">Camiseta AKA</h3>
-                        <p class="produto-descricao">Disponível em preto, branco, vermelho e cinza. Design minimalista.</p>
-                        <div class="produto-preco">
-                            <span class="preco-antigo">R$155,40</span>
-                            <span class="preco-atual">R$77,70</span>
-                            <span class="desconto">50%</span>
-                        </div>
-                        <a href="https://wa.me/5535999286246?text=Olá, Cejera! Gostaria de fazer a PRÉ-COMPRA da Camiseta AKA." class="btn produto-btn" target="_blank" rel="noopener noreferrer"><svg class="brand-icon brand-icon--whatsapp" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/cejera-brands-v2.svg#whatsapp"></use></svg> PRÉ-VENDA</a>
+                        <p class="produto-descricao">Design minimalista em preto, branco, vermelho e cinza.</p>
+                        <p class="collection-status collection-status--soon">Lançamento previsto para 2027</p>
                     </div>
                 </article>
                 <article class="produto-card">
@@ -1931,13 +1906,8 @@
                     </div>
                     <div class="produto-info">
                         <h3 class="produto-nome">Short AKA</h3>
-                        <p class="produto-descricao">Disponível em preto, branco, vermelho e cinza. Conforto e estilo.</p>
-                        <div class="produto-preco">
-                            <span class="preco-antigo">R$155,40</span>
-                            <span class="preco-atual">R$77,70</span>
-                            <span class="desconto">50%</span>
-                        </div>
-                        <a href="https://wa.me/5535999286246?text=Olá, Cejera! Gostaria de fazer a PRÉ-COMPRA do Short AKA." class="btn produto-btn" target="_blank" rel="noopener noreferrer"><svg class="brand-icon brand-icon--whatsapp" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/cejera-brands-v2.svg#whatsapp"></use></svg> PRÉ-VENDA</a>
+                        <p class="produto-descricao">Short em preto, branco, vermelho e cinza. Conforto e estilo.</p>
+                        <p class="collection-status collection-status--soon">Lançamento previsto para 2027</p>
                     </div>
                 </article>
                 <article class="produto-card">
@@ -1957,12 +1927,7 @@
                     <div class="produto-info">
                         <h3 class="produto-nome">Conjunto Short + Camiseta AKA</h3>
                         <p class="produto-descricao">Combine estilo e conforto com o conjunto completo da coleção AKA.</p>
-                        <div class="produto-preco">
-                            <span class="preco-antigo">R$279,80</span>
-                            <span class="preco-atual">R$139,90</span>
-                            <span class="desconto">50%</span>
-                        </div>
-                        <a href="https://wa.me/5535999286246?text=Olá, Cejera! Gostaria de fazer a PRÉ-COMPRA do Conjunto AKA." class="btn produto-btn" target="_blank" rel="noopener noreferrer"><svg class="brand-icon brand-icon--whatsapp" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/cejera-brands-v2.svg#whatsapp"></use></svg> PRÉ-VENDA</a>
+                        <p class="collection-status collection-status--soon">Lançamento previsto para 2027</p>
                     </div>
                 </article>
             </div>
@@ -1973,10 +1938,11 @@
             <div class="collection-header">
                 <h2 class="collection-title">ADESIVOS</h2>
                 <p class="collection-subtitle">Personalize com a autenticidade da Cejera</p>
+                <span class="collection-status">SOB ENCOMENDA</span>
             </div>
             <div class="adesivos-grid">
-                <div class="adesivo-card"><div class="adesivo-imagem"><img src="set01.webp" alt="Adesivos 1" loading="lazy" decoding="async"></div><div class="adesivo-info"><h3 class="adesivo-nome">Set de Adesivos 1</h3><p class="adesivo-descricao">Primeira coleção de adesivos oficiais da Cejera.</p><span class="preco-antigo">R$30,00</span><span class="preco-atual">R$15,00</span><a href="https://wa.me/5535999286246?text=Set de Adesivos 1" class="btn produto-btn" target="_blank" rel="noopener noreferrer"><svg class="brand-icon brand-icon--whatsapp" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/cejera-brands-v2.svg#whatsapp"></use></svg> Pedir</a></div></div>
-                <div class="adesivo-card"><div class="adesivo-imagem"><img src="set02.webp" alt="Adesivos 2" loading="lazy" decoding="async"></div><div class="adesivo-info"><h3 class="adesivo-nome">Set de Adesivos 2</h3><p class="adesivo-descricao">Adesivos estilizados + nametags personalizadas.</p><span class="preco-antigo">R$46,00</span><span class="preco-atual">R$23,00</span><a href="https://wa.me/5535999286246?text=Set de Adesivos 2" class="btn produto-btn" target="_blank" rel="noopener noreferrer"><svg class="brand-icon brand-icon--whatsapp" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/cejera-brands-v2.svg#whatsapp"></use></svg> Pedir</a></div></div>
+                <div class="adesivo-card"><div class="adesivo-imagem"><img src="set01.webp" alt="Adesivos 1" loading="lazy" decoding="async"></div><div class="adesivo-info"><h3 class="adesivo-nome">Set de Adesivos 1</h3><p class="adesivo-descricao">Primeira coleção de adesivos oficiais da Cejera.</p><span class="preco-antigo">R$30,00</span><span class="preco-atual">R$15,00</span><a href="https://wa.me/5535999286246?text=Olá, Cejera! Quero encomendar o Set de Adesivos 1" class="btn produto-btn" target="_blank" rel="noopener noreferrer"><svg class="brand-icon brand-icon--whatsapp" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/cejera-brands-v2.svg#whatsapp"></use></svg> Encomendar</a></div></div>
+                <div class="adesivo-card"><div class="adesivo-imagem"><img src="set02.webp" alt="Adesivos 2" loading="lazy" decoding="async"></div><div class="adesivo-info"><h3 class="adesivo-nome">Set de Adesivos 2</h3><p class="adesivo-descricao">Adesivos estilizados + nametags personalizadas.</p><span class="preco-antigo">R$46,00</span><span class="preco-atual">R$23,00</span><a href="https://wa.me/5535999286246?text=Olá, Cejera! Quero encomendar o Set de Adesivos 2" class="btn produto-btn" target="_blank" rel="noopener noreferrer"><svg class="brand-icon brand-icon--whatsapp" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/cejera-brands-v2.svg#whatsapp"></use></svg> Encomendar</a></div></div>
                 <div class="adesivo-card"><div class="adesivo-imagem"><div class="placeholder-em-breve"><span>EM BREVE</span></div></div><div class="adesivo-info"><h3 class="adesivo-nome">Set de Adesivos 3</h3><p class="adesivo-descricao">Novo set em desenvolvimento.</p><button class="btn produto-btn btn-disabled" disabled>EM BREVE</button></div></div>
             </div>
         </section>
@@ -1986,7 +1952,7 @@
             <p><span class="highlight">• Frete não está incluso no valor:</span> o frete é calculado no momento do pedido com base em sua localização.</p>
             <p style="margin-top: 15px;"><span class="highlight">• Compras presenciais podem receber descontos especiais</span>, definidos conforme a peça e a disponibilidade no estúdio.</p>
             <p style="margin-top: 15px;"><span class="highlight">• É altamente recomendado:</span> Verificar disponibilidade do estoque. As coleções são limitadas e não possuem relançamento.</p>
-            <p style="margin-top: 15px;">• Os pedidos podem ser feitos sob demanda via WhatsApp. Algumas peças também estão disponíveis no <span class="highlight">Mercado Livre</span>.</p>
+            <p style="margin-top: 15px;">• Faça seu pedido pelo WhatsApp. Os adesivos são produzidos sob encomenda. Algumas peças também estão disponíveis no <span class="highlight">Mercado Livre</span>.</p>
         </div>
     </main>
 
