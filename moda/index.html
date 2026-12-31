@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Moda autoral | Cejera</title>
-    <meta name="description" content="Loja oficial Cejera. Lançamento da coleção ASTRO e BRASIL: camisetas oversized com estampas exclusivas. Moda autêntica e excêntrica.">
+    <link rel="preload" href="/assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <title>Loja Cejera® | Camisetas Cejera × Knuckles</title>
+    <meta name="description" content="Glitter Off White e Gore Black por R$ 109,90 cada. Confira as fotos, consulte os tamanhos e peça sua camiseta pelo WhatsApp.">
     <meta name="author" content="Cejera">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="theme-color" content="#f70707">
@@ -13,23 +14,65 @@
     <meta property="og:locale" content="pt_BR">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Cejera">
-    <meta property="og:title" content="Moda autoral | Cejera">
-    <meta property="og:description" content="Peças autorais da Cejera com atendimento direto e compra pelo WhatsApp.">
+    <meta property="og:title" content="Loja Cejera® | Camisetas Cejera × Knuckles">
+    <meta property="og:description" content="Glitter Off White e Gore Black por R$ 109,90 cada. Confira as fotos, consulte os tamanhos e peça sua camiseta pelo WhatsApp.">
     <meta property="og:url" content="https://cejera.com/moda/">
-    <meta property="og:image" content="https://cejera.com/assets/media/social/og-cejera.jpg">
+    <meta property="og:image" content="https://cejera.com/assets/media/knuckles/campanha.webp">
+    <meta property="og:image:width" content="1536">
+    <meta property="og:image:height" content="1024">
+    <meta property="og:image:alt" content="Campanha Cejera × Knuckles com os modelos Glitter Off White e Gore Black">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Moda autoral | Cejera">
-    <meta name="twitter:description" content="Peças autorais da Cejera com atendimento direto e compra pelo WhatsApp.">
-    <meta name="twitter:image" content="https://cejera.com/assets/media/social/og-cejera.jpg">
+    <meta name="twitter:title" content="Loja Cejera® | Camisetas Cejera × Knuckles">
+    <meta name="twitter:description" content="Glitter Off White e Gore Black por R$ 109,90 cada. Confira as fotos, consulte os tamanhos e peça sua camiseta pelo WhatsApp.">
+    <meta name="twitter:image" content="https://cejera.com/assets/media/knuckles/campanha.webp">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Mynerve&family=Source+Code+Pro:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Mynerve&amp;family=Source+Code+Pro:wght@300;400;500;600;700;900&amp;display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-title" content="Cejera | Moda" />
     <link rel="manifest" href="/site.webmanifest" />
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Product",
+            "name": "Camiseta Cejera × Knuckles – Glitter Off White",
+            "image": "https://cejera.com/assets/media/knuckles/glitter-off-white.jpg",
+            "description": "Camiseta off-white com estampa rosa no peito e aplicações brilhantes nos ombros.",
+            "brand": {
+                "@type": "Brand",
+                "name": "Cejera"
+            },
+            "offers": {
+                "@type": "Offer",
+                "priceCurrency": "BRL",
+                "price": "109.90",
+                "url": "https://cejera.com/moda/#glitter-off-white"
+            }
+        },
+        {
+            "@type": "Product",
+            "name": "Camiseta Cejera × Knuckles – Gore Black",
+            "image": "https://cejera.com/assets/media/knuckles/gore-black.jpg",
+            "description": "Camiseta preta com personagem de cabelo azul no peito e spikes metálicos nos ombros.",
+            "brand": {
+                "@type": "Brand",
+                "name": "Cejera"
+            },
+            "offers": {
+                "@type": "Offer",
+                "priceCurrency": "BRL",
+                "price": "109.90",
+                "url": "https://cejera.com/moda/#gore-black"
+            }
+        }
+    ]
+}
+    </script>
     <style>
         :root {
             --red: #F70707;
@@ -297,74 +340,6 @@
             opacity: 0.8;
             margin-top: 4px;
             max-width: 200px;
-        }
-
-        .email-capture {
-            margin-bottom: 12px;
-        }
-
-        .hero-loja {
-            padding: clamp(92px, 11vw, 150px) 0 clamp(64px, 8vw, 104px);
-            text-align: left;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-title {
-            font-size: clamp(4.8rem, 14vw, 11rem);
-            line-height: 0.78;
-            letter-spacing: -0.08em;
-            margin: 0 0 34px;
-            position: relative;
-            display: block;
-            width: fit-content;
-        }
-
-        .hero-title::before,
-        .hero-title::after {
-            content: none;
-            color: var(--red);
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            font-size: 1.5rem;
-        }
-
-        .hero-title::before {
-            left: -40px;
-        }
-
-        .hero-title::after {
-            right: -40px;
-        }
-
-        .hero-subtitle {
-            font-size: 1.2rem;
-            max-width: 720px;
-            margin: 0 0 40px;
-            color: #333;
-        }
-
-        .hero-subtitle strong {
-            color: var(--red);
-            font-weight: 600;
-        }
-
-        .slogan {
-            font-family: 'Mynerve', cursive;
-            font-size: 1.8rem;
-            color: var(--red);
-            margin: 0 0 28px;
-            text-transform: uppercase;
-        }
-
-        .hero-loja .hero-kicker {
-            margin-bottom: 22px;
-        }
-
-        .hero-loja .email-capture,
-        .hero-loja .email-microcopy {
-            width: fit-content;
         }
 
         .colecoes-section {
@@ -1170,10 +1145,6 @@
             .social-link {
                 height: 120px;
             }
-            .hero-title::before,
-            .hero-title::after {
-                display: none;
-            }
             .collection-title {
                 font-size: 2.5rem;
             }
@@ -1486,9 +1457,12 @@
     </style>
     <link rel="stylesheet" href="/assets/css/icons.css">
     <link rel="stylesheet" href="/assets/css/site.css">
+    <link rel="stylesheet" href="/assets/css/vitrine.css">
+    <link rel="stylesheet" href="/assets/css/loja.css">
 </head>
 <body class="site-shell legacy-page">
 
+    <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
     <header data-header-cut id="main-header">
         <div class="container header-content">
             <div class="logo-container">
@@ -1510,27 +1484,53 @@
                     <li><a href="/contato/" class="nav-link" role="menuitem">Contato</a></li>
                 </ul>
                 <div class="header-cta">
-                    <a href="/clubinho/" class="btn">CLUBINHO</a>
-                    <p class="cta-microcopy">Exclusivo para membros</p>
+                    <a href="/clubinho/" class="action action--nav"><svg class="cejera-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/cejera-system-v2.svg#lock"></use></svg> Clubinho</a>
                 </div>
             </nav>
         </div>
     </header>
 
     <main id="main-content">
-        <section class="hero-loja container">
-            <p class="hero-kicker">// PEÇAS AUTORAIS PARA CORPOS PROTAGONISTAS //</p>
-            <h1 class="hero-title">LOJA</h1>
-            <p class="slogan">Vista sua excentricidade</p>
-            <p class="hero-subtitle">
-                <strong>Moda autêntica</strong>, <strong>peças limitadas</strong> e <strong>edições especiais</strong>.
-                Porque ser normal é muito chato e se vestir com autenticidade é nosso superpoder.
-            </p>
-            <div class="email-capture">
-                <button type="button" id="pedido-btn" class="btn">Fazer pedido geral</button>
+        <section id="knuckles" class="drop-shop" aria-labelledby="collab-title">
+            <div class="container drop-grid">
+                <div class="drop-intro">
+                    <p class="drop-tag">LANÇAMENTO</p>
+                    <h1 id="collab-title" class="display drop-title">Cejera<span class="paint-cross"><span class="visually-hidden"> × </span><svg aria-hidden="true" viewBox="0 0 96 93" fill="currentColor"><path d="M4 11 10 13 7 8 19 4 29 14 47 33 76 3 73 10 88 0 84 9 94 7 85 20 59 46 87 80 77 74 84 86 76 82 77 89 62 77 46 59 17 88 20 81 6 91 12 80 2 83 14 69 35 46 9 18 18 25Z"/><path d="m12 62 21-18L18 60 1 74zm50-12 27 26-22-24zM29 73 52 50 36 69 22 82zM31 12l14 12-2 1zM67 20 85 3 68 23z"/></svg></span><br>Knuckles</h1>
+                    <p>Da pista pra rua. Escolha a sua camiseta e confirme tamanho e frete pelo WhatsApp.</p>
+                    <a class="action action--outline" href="https://www.instagram.com/knuckles.music/" target="_blank" rel="noopener noreferrer" aria-label="Instagram do Knuckles, @knuckles.music">
+                        <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/cejera-brands-v2.svg#instagram"></use></svg> @knuckles.music
+                    </a>
+                </div>
+                <article class="tee" id="glitter-off-white">
+                    <a href="/assets/media/knuckles/glitter-off-white.jpg" class="tee-photo" target="_blank" rel="noopener noreferrer" aria-label="Ampliar foto da camiseta Glitter Off White em nova aba">
+                        <img src="/assets/media/knuckles/glitter-off-white.jpg" width="1254" height="1254" alt="Camiseta off-white com estampa rosa no peito e aplicações brilhantes nos ombros." loading="eager">
+                        <svg class="cejera-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/cejera-system-v2.svg#plus"></use></svg>
+                    </a>
+                    <h2 class="display">Glitter Off White</h2>
+                    <p>Estampa rosa e brilho nos ombros.</p>
+                    <strong>R$ 109,90</strong>
+                    <a class="action" href="https://wa.me/5535999286246?text=Ol%C3%A1%2C%20Cejera%21%20Quero%20a%20camiseta%20Glitter%20Off%20White%20da%20collab%20Cejera%20%C3%97%20Knuckles%20por%20R%24%20109%2C90.%20Quais%20tamanhos%20est%C3%A3o%20dispon%C3%ADveis%3F" target="_blank" rel="noopener noreferrer" aria-label="Pedir camiseta Glitter Off White pelo WhatsApp">
+                        <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/cejera-brands-v2.svg#whatsapp"></use></svg> <span>Pedir<span class="tee-via"> pelo WhatsApp</span></span>
+                    </a>
+                </article>
+                <article class="tee" id="gore-black">
+                    <a href="/assets/media/knuckles/gore-black.jpg" class="tee-photo" target="_blank" rel="noopener noreferrer" aria-label="Ampliar foto da camiseta Gore Black em nova aba">
+                        <img src="/assets/media/knuckles/gore-black.jpg" width="1254" height="1254" alt="Camiseta preta com personagem de cabelo azul no peito e spikes metálicos nos ombros." loading="eager">
+                        <svg class="cejera-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/cejera-system-v2.svg#plus"></use></svg>
+                    </a>
+                    <h2 class="display">Gore Black</h2>
+                    <p>Estampa colorida e spikes nos ombros.</p>
+                    <strong>R$ 109,90</strong>
+                    <a class="action" href="https://wa.me/5535999286246?text=Ol%C3%A1%2C%20Cejera%21%20Quero%20a%20camiseta%20Gore%20Black%20da%20collab%20Cejera%20%C3%97%20Knuckles%20por%20R%24%20109%2C90.%20Quais%20tamanhos%20est%C3%A3o%20dispon%C3%ADveis%3F" target="_blank" rel="noopener noreferrer" aria-label="Pedir camiseta Gore Black pelo WhatsApp">
+                        <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/cejera-brands-v2.svg#whatsapp"></use></svg> <span>Pedir<span class="tee-via"> pelo WhatsApp</span></span>
+                    </a>
+                </article>
             </div>
-            <p class="email-microcopy">PEDIDOS VIA WHATSAPP</p>
         </section>
+        <div class="container shop-tools">
+            <a href="#supernova" class="text-link">Ver outras coleções <svg class="cejera-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/cejera-system-v2.svg#arrow-right"></use></svg></a>
+            <button type="button" id="pedido-btn" class="action action--dark"><svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/cejera-brands-v2.svg#whatsapp"></use></svg> Fazer pedido geral</button>
+        </div>
 
         <section class="status-banner studio-invite container" aria-labelledby="studio-invite-title">
             <div class="studio-invite__grid">
@@ -1568,14 +1568,14 @@
                 <div class="collection-header">
                     <h2 class="collection-title">SUPERNOVA</h2>
                     <p class="collection-subtitle">A explosão que ilumina o universo da moda. Peça única, presença absoluta.</p>
-                    <span class="collection-status collection-status--available">LANÇAMENTO</span>
+                    <span class="collection-status collection-status--available">DISPONÍVEL</span>
                 </div>
 
                 <div class="supernova-destaque">
                     <div class="carrossel-container" id="carrossel-supernova">
                         <div class="carrossel-slides">
                             <div class="carrossel-slide">
-                                <img src="/assets/media/home/supernova-tee.webp" alt="Supernova Tee - Camiseta exclusiva" class="produto-imagem" width="1080" height="1350" loading="eager" fetchpriority="high">
+                                <img src="/assets/media/home/supernova-tee.webp" alt="Supernova Tee - Camiseta exclusiva" class="produto-imagem" width="1080" height="1350" loading="lazy">
                             </div>
                         </div>
                         <span class="produto-badge">✦ SUPERNOVA</span>
@@ -1980,7 +1980,7 @@
                     <h3 class="footer-heading">Clubinho Divertido</h3>
                     <p>Entre para a lista de espera do clubinho!</p>
                     <form class="footer-form" id="waitlist-form">
-                        <input type="email" id="waitlist-email" class="footer-input" placeholder="seu@email.com" required>
+                        <input type="email" id="waitlist-email" aria-label="E-mail para a lista de espera" class="footer-input" placeholder="seu@email.com" required>
                         <button type="submit" class="btn">Entrar na lista de espera</button>
                     </form>
                     <p class="newsletter-note">1 email por semana. Sorteio mensal de adesivos!</p>
@@ -2001,7 +2001,7 @@
                 </div>
             </div>
         </div>
-        <div class="container"><div class="copyright"><p>© 2026 Cejera® | LOJA | EXCENTRICIDADE E AUTENTICIDADE.</p></div></div>
+        <div class="container"><div class="copyright"><p>© 2027 Cejera® | LOJA | EXCENTRICIDADE E AUTENTICIDADE.</p></div></div>
     </footer>
 
     <script>

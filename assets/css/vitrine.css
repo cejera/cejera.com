@@ -1,0 +1,120 @@
+/* Componentes comuns à home, à loja e à consultoria. */
+@font-face {
+    font-family: Anton;
+    src: url("../fonts/anton-latin.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+:root {
+    --headline: Anton, Impact, "Arial Narrow", sans-serif;
+    --ink: #101010;
+}
+.site-shell :is(main, section, article, aside, div)[id] { scroll-margin-top: 86px; }
+.site-shell #main-header { padding: 10px 0; background: var(--light); }
+#main-header .logo-img { width: 154px; height: auto; }
+#main-header.header-scroll .logo-img { width: 136px; }
+#main-header .nav-link { font-size: .93rem; font-weight: 600; }
+#main-header .nav-link.active { color: #c60909; }
+.site-shell .display {
+    font: 400 clamp(2.2rem, 4.1vw, 3.65rem)/1.08 var(--headline);
+    text-transform: uppercase;
+    letter-spacing: -.012em;
+}
+.actions, .section-head, .action, .text-link {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px 26px;
+}
+.section-head { justify-content: space-between; margin-bottom: clamp(22px, 3vw, 36px); }
+.action, .text-link {
+    display: inline-flex;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: .75em;
+    text-transform: uppercase;
+    font: 900 .93rem/1.25 var(--cejera-font-body);
+    letter-spacing: .02em;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    text-align: center;
+    transition: color .18s, background .18s, transform .18s;
+}
+.action { min-height: 54px; padding: 15px 24px; color: white; background: #df0808; }
+.action:hover { transform: translateY(-2px); background: #b60000; }
+.site-shell .action:focus-visible { outline: 3px solid currentColor; outline-offset: -6px; }
+.action--nav, .action--dark { background: var(--ink); }
+.action--nav { min-height: 42px; padding: 12px 20px; font-size: .84rem; }
+.action--nav:hover, .action--dark:hover { background: #ce0606; }
+.action--outline { border: 1px solid currentColor; background: transparent; color: inherit; }
+.action--outline:hover { background: var(--light); color: var(--ink); }
+.text-link { font-size: .86rem; border-bottom: 2px solid currentColor; padding: 6px 0; }
+.text-link:hover { color: #bd0808; }
+.site-shell :is(.action, .text-link, .editions, .tee-photo, .tool-list) :is(.cejera-icon, .brand-icon) {
+    width: 1.3em;
+    height: 1.3em;
+    transform: none;
+    filter: none;
+}
+.site-shell .text-link .cejera-icon, .site-shell .editions .cejera-icon { transform: rotate(-45deg); }
+.site-shell :is(.action, .text-link):hover .cejera-icon { transform: translateX(3px); }
+.drop-tag {
+    display: inline-block;
+    padding: .47em .95em;
+    background: var(--red);
+    color: white;
+    text-transform: uppercase;
+    font: 900 .86rem/1.12 var(--cejera-font-body);
+    letter-spacing: .11em;
+    transform: rotate(-2deg);
+    clip-path: polygon(0 1%, 98% 0%, 100% 8%, 99% 57%, 100% 93%, 77% 98%, 2% 100%, .6% 85%, 1% 39%);
+}
+.site-shell .drop-title {
+    font-size: clamp(5rem, 8.7vw, 8.5rem);
+    line-height: 1.03;
+    margin: .21em 0 .2em;
+    letter-spacing: -.018em;
+}
+.paint-cross {
+    display: inline-block;
+    margin-left: .09em;
+    color: var(--red);
+    transform: rotate(-6deg) translate(calc(var(--pointer-x, 0) * 3px), calc(var(--pointer-y, 0) * 3px));
+    vertical-align: .01em;
+}
+.paint-cross svg { display: block; width: .86em; height: .86em; }
+@media (min-width: 981px) {
+    #main-header nav { flex: 1; gap: 0; }
+    #main-header .nav-menu { margin-inline: auto; gap: clamp(15px, 2.3vw, 36px); }
+}
+@media (max-width: 1099px) {
+    .design-page #main-header nav { justify-content: safe center; flex: none; gap: 24px; }
+    .design-page #main-header .nav-menu { gap: 16px; }
+}
+@media (max-width: 980px) {
+    #main-header .logo-img, #main-header.header-scroll .logo-img { width: 126px; }
+    #main-header .menu-toggle { z-index: 1002; }
+    #main-header nav {
+        width: min(100%, 390px);
+        padding: 68px 24px 28px;
+        gap: 24px;
+        justify-content: safe center;
+        visibility: hidden;
+    }
+    #main-header nav[data-visible="true"] { visibility: visible; }
+    #main-header .nav-menu { gap: 13px; }
+    #main-header .nav-link { display: inline-block; padding: 6px 0; }
+    #main-header .header-cta { margin-top: 0; }
+    .site-shell :is(main, section, article, aside, div)[id] { scroll-margin-top: 70px; }
+}
+@media (max-width: 600px) {
+    .section-head { gap: 12px; }
+    .action { padding: 14px 17px; font-size: .85rem; min-height: 48px; }
+    .text-link { font-size: .78rem; }
+    .drop-tag { font-size: .74rem; }
+    .site-shell footer .footer-content { gap: 32px; }
+    .site-shell footer .footer-newsletter { max-width: 100%; min-width: 0; }
+    .site-shell footer .footer-input { width: 100%; min-width: 0; }
+}

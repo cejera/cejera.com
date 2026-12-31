@@ -1,0 +1,115 @@
+/* A foto de campanha continua visível sem JavaScript. */
+.campaign {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    color: var(--light);
+    background: #0a0908;
+}
+.campaign-photo {
+    position: absolute;
+    z-index: -2;
+    height: 100%;
+    width: min(73%, 1210px);
+    right: max(0px, (100% - 1720px) / 2);
+    object-fit: cover;
+    object-position: 62% top;
+}
+.campaign::before {
+    position: absolute;
+    content: "";
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(90deg, #090909 0 26%, transparent 54%);
+}
+.campaign::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    height: clamp(16px, 1.85vw, 32px);
+    background: var(--light);
+    clip-path: polygon(0 44%, 3% 42%, 4% 52%, 6% 36%, 9% 40%, 11% 32%, 12% 44%, 13% 37%, 14% 44%, 18% 24%, 20% 30%, 21% 6%, 23% 32%, 25% 24%, 28% 41%, 33% 24%, 34% 38%, 35% 21%, 41% 52%, 42% 46%, 44% 57%, 45% 51%, 47% 63%, 49% 41%, 50% 44%, 51% 32%, 54% 42%, 59% 22%, 61% 31%, 62% 28%, 65% 47%, 69% 39%, 70% 47%, 72% 31%, 75% 43%, 80% 22%, 83% 39%, 87% 21%, 88% 38%, 91% 33%, 93% 47%, 96% 31%, 97% 42%, 100% 24%, 100% 100%, 0 100%);
+}
+.site-shell .campaign-inner {
+    min-height: clamp(540px, 46vw, 740px);
+    display: flex;
+    align-items: center;
+    padding-block: clamp(54px, 5vw, 88px) clamp(68px, 6vw, 98px);
+}
+.campaign-caption { font-size: clamp(1rem, 1.27vw, 1.16rem); line-height: 1.5; }
+.campaign .actions { margin-top: clamp(23px, 2.3vw, 34px); }
+.campaign-price { font-size: .87rem; color: #dadada; }
+.campaign-price strong { color: white; font-size: 1.2rem; letter-spacing: -.04em; }
+.explore { padding-block: clamp(40px, 5vw, 76px); }
+.explore h2 span { color: var(--red); vertical-align: top; font-size: .57em; margin-left: .06em; }
+.areas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(15px, 2vw, 28px); }
+.area { display: flex; flex-direction: column; overflow: hidden; }
+.area img { width: 100%; aspect-ratio: 1.35; object-fit: cover; object-position: center 38%; transition: transform .32s; }
+.area:hover img { transform: scale(1.035); }
+.area div { position: relative; background: var(--light); padding-top: 22px; display: flex; flex: 1; flex-direction: column; align-items: flex-start; }
+.site-shell .area h3 { font-size: clamp(1.7rem, 2.5vw, 2.25rem); }
+.area p { margin-block: 12px 16px; font-size: .97rem; max-width: 36ch; color: #484848; }
+.area .text-link { margin-top: auto; }
+.area:hover .text-link, .editions a:hover { color: #c60909; }
+.site-shell .club-note {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    padding-block: 24px;
+    border-block: 2px solid;
+}
+.club-note img { width: 108px; height: auto; transform: rotate(-8deg); }
+.site-shell .club-note h2 { font-size: 2rem; margin-bottom: 6px; }
+.club-note button { margin-left: auto; }
+.editorial { padding-block: clamp(40px, 5vw, 76px) 12px; }
+.editions { display: grid; grid-template-columns: 1fr 1fr; gap: 0 44px; margin-top: 20px; }
+.editions a { display: flex; align-items: center; gap: 20px; padding-block: 18px; border-bottom: 1px solid #c7c7c7; font-weight: 700; }
+.editions small { display: block; font-size: .75rem; color: #606060; text-transform: uppercase; letter-spacing: .04em; }
+.editions img { width: 70px; height: 70px; object-fit: cover; }
+.editions svg { margin-left: auto; }
+.exit-back { display: block; background: none; border: 0; cursor: pointer; margin: 18px auto 0; text-decoration: underline; }
+@media (min-width: 1721px) {
+    .campaign-photo { mask-image: linear-gradient(to right, transparent, black 20% 83%, transparent); }
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+    .campaign .actions { flex-direction: column-reverse; align-items: flex-start; }
+    .campaign-caption { font-size: .89rem; }
+    .campaign::before { background: linear-gradient(90deg, #090909 0 28%, transparent 57%); }
+}
+@media (max-width: 760px) {
+    .campaign-photo {
+        position: relative;
+        width: 116%;
+        max-width: none;
+        margin-left: -13%;
+        height: clamp(255px, 74vw, 410px);
+        object-position: 54% top;
+        mask-image: linear-gradient(black 73%, transparent);
+    }
+    .campaign::before { content: none; }
+    .site-shell .campaign-inner { padding-block: 0 54px; min-height: auto; margin-top: -42px; position: relative; }
+    .campaign .drop-title { font-size: min(11.6vw, 5rem); line-height: 1.14; margin: .27em 0; }
+    .campaign .drop-title br { display: none; }
+    .campaign .paint-cross { margin-inline: .09em; }
+    .campaign-caption { font-size: .94rem; }
+    .campaign .actions { gap: 16px; }
+    .campaign-price { font-size: .74rem; }
+    .campaign-price strong { font-size: 1rem; }
+    .areas, .editions { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .areas { gap: 32px; }
+    .area img { aspect-ratio: 1.62; }
+    .area div { padding-top: 18px; }
+    .area p { max-width: 42ch; margin-block: 8px 10px; }
+    .site-shell .area h3 { font-size: 2.05rem; }
+    .site-shell .club-note { flex-wrap: wrap; gap: 18px; }
+    .club-note img { width: 74px; }
+    .club-note div { flex: 1; }
+    .site-shell .club-note h2 { font-size: 1.55rem; }
+    .club-note p { font-size: .87rem; }
+    .club-note button { width: 100%; }
+}
+@media (max-width: 380px) {
+    .campaign .action { font-size: .76rem; padding-inline: 13px; }
+    .campaign .actions { gap: 11px; }
+    .campaign-price strong { display: block; }
+}

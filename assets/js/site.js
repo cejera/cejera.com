@@ -36,7 +36,8 @@
     }
 
     document.querySelectorAll('[data-current-year]').forEach((node) => {
-        node.textContent = String(new Date().getFullYear());
+        const publishedYear = Number(node.textContent) || 0;
+        node.textContent = String(Math.max(publishedYear, new Date().getFullYear()));
     });
 
     const footerNavigationIcons = new Map([
