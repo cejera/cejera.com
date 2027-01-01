@@ -1,3 +1,12 @@
+@import url("./tipografia.css");
+
+body .clubinho-title, body .clubinho-manifest h2 {
+    letter-spacing: -.012em;
+    line-height: 1.11;
+}
+body :is(.clubinho-manifest-note, .clubinho-subtitle) { font-family: var(--cejera-font-body); }
+body :is(.logo-font, .logo) { font-family: var(--headline); }
+
 .paused-overlay {
     position: fixed;
     inset: 0;
@@ -101,8 +110,8 @@ body.paused-open {
     max-width: 660px;
     margin: 0 auto;
     color: #f7f7f7;
-    font: 900 clamp(2rem, 6vw, 4.8rem)/0.92 "Source Code Pro", monospace;
-    letter-spacing: -0.07em;
+    font: 400 clamp(2rem, 6vw, 4.8rem)/1.1 var(--headline);
+    letter-spacing: -.012em;
     text-transform: uppercase;
 }
 
@@ -154,7 +163,7 @@ body.paused-open {
 
     .paused-title {
         font-size: clamp(1.75rem, 5vh, 3.1rem);
-        line-height: 0.95;
+        line-height: 1.1;
     }
 
     .paused-copy {

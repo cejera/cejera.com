@@ -1,0 +1,34 @@
+/* Família e hierarquia compartilhadas pelas páginas da Cejera. */
+@font-face {
+    font-family: "Source Code Pro";
+    src: url("../fonts/source-code-pro-latin.woff2") format("woff2");
+    font-weight: 200 900;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: Anton;
+    src: url("../fonts/anton-latin.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+:root {
+    --cejera-font-body: "Source Code Pro", monospace;
+    --headline: Anton, Impact, "Arial Narrow", sans-serif;
+}
+body, button, input, textarea, select {
+    font-family: var(--cejera-font-body);
+}
+body :is(h1, h2, h3, h4, h5, h6, .contact-btn-title, .footer-heading, .produto-nome) {
+    font-family: var(--headline) !important;
+    font-weight: 400 !important;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+}
+body .paused-title { letter-spacing: -.012em; line-height: 1.1; }
+body :is(h1, h2, h3, h4) :is(strong, em, span):not(.paint-cross) {
+    font-family: inherit;
+    font-weight: inherit;
+}

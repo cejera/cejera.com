@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
+    <link rel="preload" href="/assets/fonts/source-code-pro-latin.woff2" as="font" type="font/woff2" crossorigin>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=0.1">
     <title>Links do Cejera | Cejera</title>
     <meta name="description" content="Encontre os canais oficiais do Cejera e acompanhe a Cejera em design, moda, música e projetos autorais.">
@@ -26,14 +27,13 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-title" content="Cejera | Links" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@300;400;600;700;900&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
             cursor: default;
-            font-family: 'Source Code Pro', monospace;
+            font-family: var(--cejera-font-body);
         }
 
         body {
@@ -404,7 +404,8 @@
         }
     </style>
     <link rel="stylesheet" href="/assets/css/icons.css">
-    <link rel="stylesheet" href="/assets/css/site.css">
+    <link rel="stylesheet" href="/assets/css/site.css?v=20270101-2">
+    <link rel="stylesheet" href="/assets/css/tipografia.css">
 </head>
 <body class="site-shell legacy-page links-page">
     <h1 class="visually-hidden">Links oficiais do Cejera e da Cejera</h1>
@@ -591,6 +592,6 @@ const phrases = [
             }
         }, 8000);
     </script>
-    <script src="/assets/js/site.js" defer></script>
+    <script src="/assets/js/site.js?v=20270101-2" defer></script>
 </body>
 </html>

@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
+    <link rel="preload" href="/assets/fonts/source-code-pro-latin.woff2" as="font" type="font/woff2" crossorigin>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sobre o Cejera e a Cejera</title>
     <meta name="description" content="Conheça a história da Cejera e do Cejera: design, moda, música, universos autorais e a origem de uma assinatura excêntrica.">
@@ -20,9 +21,6 @@
     <meta name="twitter:title" content="Sobre o Cejera e a Cejera">
     <meta name="twitter:description" content="A pessoa, a marca e os universos construídos entre papel, código, imagem e som.">
     <meta name="twitter:image" content="https://cejera.com/assets/media/social/og-cejera.jpg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Mynerve&family=Source+Code+Pro:wght@300;400;500;600;900&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="shortcut icon" href="/favicon.ico" />
@@ -53,7 +51,7 @@
         }
 
         body {
-            font-family: 'Source Code Pro', monospace, ui-sans-serif, system-ui, -apple-system, sans-serif;
+            font-family: var(--cejera-font-body);
             color: var(--black);
             background-color: var(--light);
             line-height: 1.6;
@@ -61,7 +59,7 @@
         }
 
         h1, h2, h3, .logo, .section-title, .banner-title, .footer-logo, .footer-heading {
-            font-family: 'Mynerve', cursive, ui-sans-serif, system-ui, -apple-system, sans-serif;
+            font-family: var(--cejera-font-body);
             font-weight: 400;
             line-height: 1.2;
             text-transform: uppercase;
@@ -101,7 +99,7 @@
             cursor: pointer;
             transition: var(--transition);
             box-shadow: var(--shadow);
-            font-family: 'Source Code Pro', monospace;
+            font-family: var(--cejera-font-body);
             font-size: 0.95rem;
             text-transform: uppercase;
         }
@@ -277,11 +275,11 @@
         }
 
         .sobre-title {
-            font-family: 'Source Code Pro', monospace;
+            font-family: var(--cejera-font-body);
             font-size: clamp(4rem, 10vw, 8.5rem);
             font-weight: 900;
-            line-height: 0.86;
-            letter-spacing: -0.07em;
+            line-height: 1.08;
+            letter-spacing: -0.012em;
             margin-bottom: 22px;
             position: relative;
             display: block;
@@ -312,7 +310,7 @@
         }
 
         .sobre-subtitle {
-            font-family: 'Mynerve', cursive;
+            font-family: var(--cejera-font-body);
             font-size: clamp(1.35rem, 6vw, 1.8rem);
             color: var(--red);
             padding-left: 20px;
@@ -695,7 +693,7 @@
             border-radius: var(--radius);
             background: transparent;
             color: var(--light);
-            font-family: 'Source Code Pro', monospace;
+            font-family: var(--cejera-font-body);
         }
 
         .footer-input:focus {
@@ -921,7 +919,8 @@
         }
     </style>
     <link rel="stylesheet" href="/assets/css/icons.css">
-    <link rel="stylesheet" href="/assets/css/site.css">
+    <link rel="stylesheet" href="/assets/css/site.css?v=20270101-2">
+    <link rel="stylesheet" href="/assets/css/tipografia.css">
 </head>
 <body class="site-shell legacy-page sobre-page">
     <!-- Header -->
@@ -1300,6 +1299,6 @@
             alert('Obrigado! Redirecionando para o WhatsApp para completar sua inscrição na lista de espera.');
         });
     </script>
-    <script src="/assets/js/site.js" defer></script>
+    <script src="/assets/js/site.js?v=20270101-2" defer></script>
 </body>
 </html>

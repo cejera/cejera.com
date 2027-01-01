@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
+    <link rel="preload" href="/assets/fonts/source-code-pro-latin.woff2" as="font" type="font/woff2" crossorigin>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="preload" href="/assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
     <title>Cejera® | Moda autoral, consultoria de branding e música</title>
@@ -24,9 +25,6 @@
     <meta name="twitter:title" content="Cejera® | Moda autoral, consultoria de branding e música">
     <meta name="twitter:description" content="Conheça as camisetas Cejera × Knuckles, peça uma proposta de consultoria de branding ou contrate Cejera para tocar no seu evento.">
     <meta name="twitter:image" content="https://cejera.com/assets/media/social/og-cejera.jpg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Mynerve&amp;family=Source+Code+Pro:wght@300;400;500;600;700;900&amp;display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="shortcut icon" href="/favicon.ico" />
@@ -56,7 +54,7 @@
         }
 
         body {
-            font-family: 'Source Code Pro', monospace;
+            font-family: var(--cejera-font-body);
             color: var(--black);
             background-color: var(--light);
             line-height: 1.6;
@@ -64,9 +62,9 @@
         }
 
         h1, h2, h3, .logo, .section-title, .footer-logo, .footer-heading {
-            font-family: 'Source Code Pro', monospace;
+            font-family: var(--cejera-font-body);
             font-weight: 700;
-            letter-spacing: -0.04em;
+            letter-spacing: -.012em;
             line-height: 1.2;
             text-transform: uppercase;
         }
@@ -105,7 +103,7 @@
             cursor: pointer;
             transition: var(--transition);
             box-shadow: var(--shadow);
-            font-family: 'Source Code Pro', monospace;
+            font-family: var(--cejera-font-body);
             font-size: 0.95rem;
             text-transform: uppercase;
         }
@@ -387,7 +385,7 @@
             border-radius: var(--radius);
             background: transparent;
             color: var(--light);
-            font-family: 'Source Code Pro', monospace;
+            font-family: var(--cejera-font-body);
         }
 
         .footer-input:focus {
@@ -544,7 +542,7 @@
         }
 
     </style>
-    <link rel="stylesheet" href="/assets/css/site.css">
+    <link rel="stylesheet" href="/assets/css/site.css?v=20270101-2">
     <script type="application/ld+json">
         {
             "@context": "https://schema.org",
@@ -557,8 +555,9 @@
         }
     </script>
     <link rel="stylesheet" href="/assets/css/icons.css">
-    <link rel="stylesheet" href="/assets/css/vitrine.css">
-    <link rel="stylesheet" href="/assets/css/inicio.css">
+    <link rel="stylesheet" href="/assets/css/vitrine.css?v=20270101-2">
+    <link rel="stylesheet" href="/assets/css/inicio.css?v=20270101-2">
+    <link rel="stylesheet" href="/assets/css/tipografia.css">
 </head>
 <body class="site-shell legacy-page">
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -653,7 +652,7 @@
             <div class="editions">
                 <a href="/supernova/"><img alt="" src="/assets/media/home/supernova-file.webp" width="1080" height="1080" loading="lazy"><span><small>Projeto</small>A história da Supernova</span><svg class="cejera-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/cejera-system-v2.svg#arrow-right"></use></svg></a>
                 <a href="/moda/#supernova"><img alt="" src="/assets/media/home/supernova-tee.webp" width="1080" height="1350" loading="lazy"><span><small>Moda</small>Supernova Tee</span><svg class="cejera-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/cejera-system-v2.svg#arrow-right"></use></svg></a>
-                <a href="https://www.linkedin.com/posts/cejera_nem-tudo-que-ia-faz-foi-voc%C3%AA-que-fez-activity-7417699329462685696-r19s"><img alt="" src="/assets/media/home/post-ia.webp" width="1080" height="1350" loading="lazy"><span><small>Design / LinkedIn</small>Eu que fiz. Ou foi a IA?</span><svg class="cejera-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/cejera-system-v2.svg#arrow-right"></use></svg></a>
+                <a href="/design/briefing/"><span class="brief-cover" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="/assets/icons/cejera-system-v2.svg#scroll"></use></svg></span><span><small>Design / Ferramenta</small>Monte o briefing da sua marca</span><svg class="cejera-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/cejera-system-v2.svg#arrow-right"></use></svg></a>
                 <a href="https://www.linkedin.com/posts/cejera_hip%C3%B3crates-acreditava-que-o-ser-humano-era-share-7462881246709346304-XYYQ"><img alt="" src="/assets/media/home/hipocrates-branding.webp" width="1080" height="1350" loading="lazy"><span><small>Branding / LinkedIn</small>Hipócrates e o branding</span><svg class="cejera-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/cejera-system-v2.svg#arrow-right"></use></svg></a>
                 <a href="https://open.spotify.com/playlist/3RQyibbliCIzVRWgtE9IkF"><img alt="" src="/assets/media/home/playlist-sono.webp" width="300" height="300" loading="lazy"><span><small>Playlist / Spotify</small>Pra ouvir com sono</span><svg class="cejera-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/cejera-system-v2.svg#arrow-right"></use></svg></a>
             </div>
@@ -727,7 +726,7 @@
         </section>
     </div>
 
-    <script src="/assets/js/site.js" defer></script>
+    <script src="/assets/js/site.js?v=20270101-2" defer></script>
     <script>
         (function() {
             const menuToggle = document.querySelector('.menu-toggle');

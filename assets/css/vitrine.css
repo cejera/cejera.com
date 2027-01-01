@@ -1,13 +1,5 @@
 /* Componentes comuns à home, à loja e à consultoria. */
-@font-face {
-    font-family: Anton;
-    src: url("../fonts/anton-latin.woff2") format("woff2");
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-}
 :root {
-    --headline: Anton, Impact, "Arial Narrow", sans-serif;
     --ink: #101010;
 }
 .site-shell :is(main, section, article, aside, div)[id] { scroll-margin-top: 86px; }

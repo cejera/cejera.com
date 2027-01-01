@@ -9,9 +9,6 @@
     --cejera-radius-pill: 0;
     --cejera-shadow: 0 4px 12px rgb(0 0 0 / 8%);
     --cejera-shadow-hover: 0 10px 28px rgb(247 7 7 / 16%);
-    --cejera-font-display: "Source Code Pro", monospace;
-    --cejera-font-body: "Source Code Pro", monospace;
-    --cejera-font-handwritten: "Mynerve", cursive;
     --cejera-content-width: 1280px;
     --cejera-transition: 180ms ease;
 }
@@ -70,7 +67,7 @@ body.site-shell {
     -webkit-tap-highlight-color: transparent;
 }
 
-/* Mynerve funciona como anotação manual da marca e aparece sempre em caixa alta. */
+/* Títulos e destaques da marca. */
 .site-shell :is(
     .banner-title,
     .slogan,
@@ -200,7 +197,7 @@ body.site-shell {
     clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 11px 100%, 0 calc(100% - 11px));
     box-shadow: none !important;
     filter: drop-shadow(4px 4px 0 rgb(0 0 0 / 88%));
-    font-family: var(--cejera-font-display) !important;
+    font-family: var(--cejera-font-body) !important;
     font-weight: 900 !important;
     letter-spacing: 0.025em;
     animation: none;
@@ -283,7 +280,7 @@ body.site-shell {
     clip-path: polygon(2% 4%, 96% 0, 100% 18%, 97% 94%, 12% 100%, 0 84%);
     box-shadow: none !important;
     filter: drop-shadow(5px 6px 0 var(--cejera-red));
-    font-family: var(--cejera-font-display) !important;
+    font-family: var(--cejera-font-body) !important;
     font-weight: 900 !important;
 }
 
@@ -603,8 +600,8 @@ body.site-shell.musica-page {
 }
 
 .site-shell.legacy-page :is(.section-title, .collection-title, .page-title, .hero-title) {
-    font-family: var(--cejera-font-display) !important;
-    font-weight: 900 !important;
+    font-family: var(--headline) !important;
+    font-weight: 400 !important;
     text-wrap: balance;
 }
 
@@ -677,7 +674,7 @@ body.site-shell.musica-page {
     width: fit-content;
     margin: 0 0 14px;
     color: var(--cejera-red);
-    font-family: var(--cejera-font-display);
+    font-family: var(--cejera-font-body);
     font-size: clamp(0.72rem, 1.2vw, 0.9rem);
     font-weight: 800;
     letter-spacing: 0.12em;
@@ -790,8 +787,8 @@ body.site-shell.musica-page {
     max-width: 680px;
     margin: 0;
     color: var(--cejera-paper);
-    font: 900 clamp(2.4rem, 5vw, 5.4rem)/0.93 var(--cejera-font-display);
-    letter-spacing: -0.06em;
+    font: 400 clamp(2.4rem, 5vw, 5.4rem)/1.1 var(--headline);
+    letter-spacing: -0.012em;
     text-transform: uppercase;
 }
 
@@ -845,7 +842,7 @@ body.site-shell.musica-page {
     border: 1px solid var(--cejera-red);
     background: var(--cejera-black);
     color: var(--cejera-paper);
-    font: 800 0.7rem/1 var(--cejera-font-display);
+    font: 800 0.7rem/1 var(--cejera-font-body);
     letter-spacing: 0.08em;
 }
 
@@ -860,7 +857,7 @@ body.site-shell.musica-page {
     background: var(--cejera-red);
     box-shadow: 5px 5px 0 var(--cejera-paper);
     color: var(--cejera-paper);
-    font: 900 0.9rem/1.2 var(--cejera-font-display);
+    font: 900 0.9rem/1.2 var(--cejera-font-body);
     text-align: center;
     text-decoration: none;
     text-transform: uppercase;
@@ -1063,4 +1060,21 @@ body.site-shell.musica-page {
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
     }
+}
+
+/* Profundidade nas camadas de papel, mantendo a área clicável dos controles fixa. */
+@media (prefers-reduced-motion: no-preference) {
+    .campaign-photo { translate: 0 calc(10% * var(--depth, 0)); }
+    .campaign .paint-cross, .drop-grid .paint-cross {
+        translate: 0 calc(-.24em * var(--depth, 0));
+        rotate: calc(12deg * var(--depth, 0));
+    }
+    .consult-photo::before {
+        translate: 0 calc(7% * var(--depth, 0));
+        rotate: calc(5deg * var(--depth, 0));
+    }
+    .consult-photo figcaption { translate: 0 calc(-32px * var(--depth, 0)); }
+    .tee-photo img { scale: calc(1 + .075 * var(--depth, 0)); }
+    .hero-collage .hero-symbol--seste { translate: 0 calc(8% * var(--depth, 0)); }
+    .hero-collage .hero-symbol--piramesde { translate: 0 calc(-12% * var(--depth, 0)); }
 }

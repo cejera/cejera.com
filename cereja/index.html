@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
+    <link rel="preload" href="/assets/fonts/source-code-pro-latin.woff2" as="font" type="font/woff2" crossorigin>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- SEO PRIMÁRIO -->
@@ -111,9 +112,6 @@
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍒</text></svg>">
 
     <!-- FONTE -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
 
     <!-- PRELOAD DE IMAGENS CRÍTICAS -->
     <link rel="preload" href="https://images.unsplash.com/photo-1578983422012-6d3b011c0c8a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" as="image">
@@ -145,7 +143,7 @@
         }
 
         body {
-            font-family: 'Source Code Pro', monospace, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            font-family: var(--cejera-font-body);
             color: var(--text-dark);
             background-color: var(--bg-white);
             line-height: 1.7;
@@ -517,7 +515,7 @@
             border: none;
             cursor: pointer;
             box-shadow: 0 5px 15px rgba(211, 47, 47, 0.3);
-            font-family: 'Source Code Pro', monospace;
+            font-family: var(--cejera-font-body);
             letter-spacing: 0.5px;
         }
 
@@ -715,6 +713,7 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="/assets/css/tipografia.css">
 </head>
 <body itemscope itemtype="https://schema.org/Article">
     <header>

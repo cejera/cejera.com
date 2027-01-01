@@ -2,6 +2,7 @@
 <html lang="pt-br">
 <head>
   <meta charset="UTF-8">
+    <link rel="preload" href="/assets/fonts/source-code-pro-latin.woff2" as="font" type="font/woff2" crossorigin>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Briefing de identidade visual | Cejera</title>
   <meta name="description" content="Ferramenta da Cejera para organizar um briefing completo de identidade visual.">
@@ -21,14 +22,13 @@
   <meta name="twitter:description" content="Ferramenta para organizar decisões antes de desenhar uma identidade visual.">
   <meta name="twitter:image" content="https://cejera.com/assets/media/social/og-cejera.jpg">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700;900&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <style>
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: 'Source Code Pro', monospace;
+      font-family: var(--cejera-font-body);
     }
 
     body {
@@ -101,7 +101,7 @@
       border-radius: 0;
       text-transform: uppercase;
       text-decoration: none !important;
-      font-family: 'Source Code Pro', monospace;
+      font-family: var(--cejera-font-body);
       font-weight: 900;
       box-shadow: 5px 5px 0 #F70707;
     }
@@ -507,7 +507,7 @@
       color: #fff;
       padding: 2rem;
       border: 2px solid #F70707;
-      font-family: 'Source Code Pro', monospace;
+      font-family: var(--cejera-font-body);
       z-index: -1;
     }
 
@@ -645,6 +645,7 @@
     }
   </style>
     <link rel="stylesheet" href="/assets/css/icons.css">
+    <link rel="stylesheet" href="/assets/css/tipografia.css">
 </head>
 <body>
   <div class="grid-bg"></div>

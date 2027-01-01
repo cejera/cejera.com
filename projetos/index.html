@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
+    <link rel="preload" href="/assets/fonts/source-code-pro-latin.woff2" as="font" type="font/woff2" crossorigin>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projetos e universos | Cejera</title>
     <meta name="description" content="Explore os universos autorais de Cejera: ROT, Sigma Lattice, Supernova, SOA e a prateleira de referências que alimenta o processo criativo.">
@@ -25,16 +26,13 @@
     <meta name="twitter:description" content="Entre pelos esboços e explore os universos autorais de Cejera.">
     <meta name="twitter:image" content="https://cejera.com/assets/media/social/og-cejera.jpg">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Mynerve&family=Source+Code+Pro:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="shortcut icon" href="/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-title" content="Cejera">
     <link rel="manifest" href="/site.webmanifest">
-    <link rel="stylesheet" href="/assets/css/site.css">
+    <link rel="stylesheet" href="/assets/css/site.css?v=20270101-2">
 
     <script type="application/ld+json">
     {
@@ -209,11 +207,11 @@
         .projects-title {
             max-width: 930px;
             margin: 0;
-            font-family: var(--cejera-font-display);
+            font-family: var(--headline);
             font-size: clamp(3.5rem, 9vw, 8.7rem);
             font-weight: 750;
-            letter-spacing: -0.035em;
-            line-height: 0.82;
+            letter-spacing: -0.012em;
+            line-height: 1.08;
             text-transform: uppercase;
             text-wrap: balance;
         }
@@ -290,7 +288,7 @@
             padding: 13px 18px;
             background: var(--cejera-paper);
             color: var(--cejera-black);
-            font-family: var(--cejera-font-handwritten);
+            font-family: var(--headline);
             font-size: clamp(1rem, 2vw, 1.45rem);
             line-height: 1.08;
             text-align: center;
@@ -319,7 +317,7 @@
         .hero-note strong {
             display: block;
             margin-bottom: 10px;
-            font-family: var(--cejera-font-handwritten);
+            font-family: var(--headline);
             font-size: 1.7rem;
             font-weight: 400;
             text-transform: uppercase;
@@ -344,10 +342,10 @@
 
         .section-heading h2 {
             margin: 0;
-            font-family: var(--cejera-font-display);
+            font-family: var(--headline);
             font-size: clamp(2.6rem, 6vw, 5.8rem);
             font-weight: 750;
-            line-height: 0.92;
+            line-height: 1.12;
             text-transform: uppercase;
         }
 
@@ -542,7 +540,7 @@
             width: 86%;
             margin: 0;
             color: var(--cejera-red);
-            font-family: var(--cejera-font-handwritten);
+            font-family: var(--headline);
             font-size: clamp(3.1rem, 7vw, 6.6rem);
             line-height: 0.9;
             text-align: center;
@@ -591,7 +589,7 @@
 
         .project-copy h3 {
             margin: 0;
-            font-family: var(--cejera-font-display);
+            font-family: var(--headline);
             font-size: clamp(2.3rem, 4vw, 4.1rem);
             font-weight: 750;
             line-height: 1;
@@ -634,7 +632,7 @@
         .references-shelf h3 {
             margin: 0;
             color: var(--cejera-red);
-            font-family: var(--cejera-font-display);
+            font-family: var(--headline);
             font-size: clamp(2.5rem, 6vw, 5.4rem);
             font-weight: 750;
             line-height: 1;
@@ -908,7 +906,7 @@
         }
 
         .reference-mark {
-            font-family: var(--cejera-font-handwritten);
+            font-family: var(--headline);
             font-size: clamp(1.15rem, 2vw, 1.65rem);
             line-height: 1;
             text-transform: uppercase;
@@ -946,23 +944,6 @@
             letter-spacing: 0.08em;
             text-transform: uppercase;
         }
-
-        [data-reveal] {
-            opacity: 0;
-            transform: translateY(34px) rotate(0.35deg);
-            transition:
-                opacity 650ms ease,
-                transform 850ms cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        [data-reveal].is-visible {
-            opacity: 1;
-            transform: translateY(0) rotate(0);
-        }
-
-        .portal-grid [data-reveal]:nth-child(2) { transition-delay: 90ms; }
-        .portal-grid [data-reveal]:nth-child(3) { transition-delay: 160ms; }
-        .portal-grid [data-reveal]:nth-child(4) { transition-delay: 230ms; }
 
         @keyframes heroAssemble {
             from {
@@ -1189,11 +1170,6 @@
                 justify-self: start;
             }
 
-            .references-shelf[data-reveal] {
-                opacity: 1;
-                transform: none;
-                transition: none;
-            }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -1208,13 +1184,9 @@
                 animation: none;
             }
 
-            [data-reveal] {
-                opacity: 1;
-                transform: none;
-                transition: none;
-            }
         }
     </style>
+    <link rel="stylesheet" href="/assets/css/tipografia.css">
 </head>
 <body class="site-shell">
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -1465,6 +1437,6 @@
         </div>
     </footer>
 
-    <script src="/assets/js/site.js" defer></script>
+    <script src="/assets/js/site.js?v=20270101-2" defer></script>
 </body>
 </html>

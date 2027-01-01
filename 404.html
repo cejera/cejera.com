@@ -2,16 +2,14 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
+    <link rel="preload" href="/assets/fonts/source-code-pro-latin.woff2" as="font" type="font/woff2" crossorigin>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Página não encontrada | Cejera</title>
     <meta name="description" content="A página procurada não existe ou mudou de endereço. Continue navegando pelos universos da Cejera.">
     <meta name="robots" content="noindex, follow">
     <meta name="theme-color" content="#f70707">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Mynerve&family=Source+Code+Pro:wght@400;700;900&display=swap" rel="stylesheet">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="stylesheet" href="/assets/css/site.css">
+    <link rel="stylesheet" href="/assets/css/site.css?v=20270101-2">
     <style>
         :root {
             --red: #f70707;
@@ -28,7 +26,7 @@
             background:
                 linear-gradient(rgb(0 0 0 / 95%), rgb(0 0 0 / 95%)),
                 url('/assets/media/identity/paper-texture.webp') center / 760px auto;
-            font-family: 'Source Code Pro', monospace;
+            font-family: var(--cejera-font-body);
         }
 
         .error-header {
@@ -80,8 +78,8 @@
             margin: 0;
             font-size: clamp(4.5rem, 18vw, 12rem);
             font-weight: 900;
-            line-height: 0.78;
-            letter-spacing: -0.09em;
+            line-height: 1;
+            letter-spacing: 0;
         }
 
         .error-message {
@@ -118,6 +116,7 @@
             font-size: 0.75rem;
         }
     </style>
+    <link rel="stylesheet" href="/assets/css/tipografia.css">
 </head>
 <body>
     <header class="error-header">

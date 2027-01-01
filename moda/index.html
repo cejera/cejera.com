@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
+    <link rel="preload" href="/assets/fonts/source-code-pro-latin.woff2" as="font" type="font/woff2" crossorigin>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="preload" href="/assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
     <title>Loja Cejera® | Camisetas Cejera × Knuckles</title>
@@ -25,9 +26,6 @@
     <meta name="twitter:title" content="Loja Cejera® | Camisetas Cejera × Knuckles">
     <meta name="twitter:description" content="Glitter Off White e Gore Black por R$ 109,90 cada. Confira as fotos, consulte os tamanhos e peça sua camiseta pelo WhatsApp.">
     <meta name="twitter:image" content="https://cejera.com/assets/media/knuckles/campanha.webp">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Mynerve&amp;family=Source+Code+Pro:wght@300;400;500;600;700;900&amp;display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="shortcut icon" href="/favicon.ico" />
@@ -97,7 +95,7 @@
         }
 
         body {
-            font-family: 'Source Code Pro', monospace, ui-sans-serif, system-ui, -apple-system, sans-serif;
+            font-family: var(--cejera-font-body);
             color: var(--black);
             background-color: var(--light);
             line-height: 1.6;
@@ -105,14 +103,14 @@
         }
 
         h1, h2, h3, h4, .logo, .section-title, .banner-title, .footer-logo, .footer-heading {
-            font-family: 'Source Code Pro', monospace, ui-sans-serif, system-ui, -apple-system, sans-serif;
+            font-family: var(--cejera-font-body);
             font-weight: 700;
             line-height: 1.2;
             text-transform: uppercase;
         }
 
         .collection-title {
-            font-family: 'Mynerve', cursive, ui-sans-serif, system-ui, -apple-system, sans-serif;
+            font-family: var(--cejera-font-body);
             font-weight: 400;
         }
 
@@ -150,7 +148,7 @@
             cursor: pointer;
             transition: var(--transition);
             box-shadow: var(--shadow);
-            font-family: 'Source Code Pro', monospace;
+            font-family: var(--cejera-font-body);
             font-size: 0.95rem;
             text-transform: uppercase;
         }
@@ -746,7 +744,7 @@
             font-weight: 900;
             transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
             text-decoration: none;
-            font-family: 'Source Code Pro', monospace;
+            font-family: var(--cejera-font-body);
             text-transform: uppercase;
         }
 
@@ -850,7 +848,7 @@
             border-radius: 8px;
             letter-spacing: 2px;
             z-index: 2;
-            font-family: 'Source Code Pro', monospace;
+            font-family: var(--cejera-font-body);
         }
 
         .adesivo-info {
@@ -1003,7 +1001,7 @@
             border-radius: var(--radius);
             background: transparent;
             color: var(--light);
-            font-family: 'Source Code Pro', monospace;
+            font-family: var(--cejera-font-body);
         }
 
         .footer-input:focus {
@@ -1456,9 +1454,10 @@
         }
     </style>
     <link rel="stylesheet" href="/assets/css/icons.css">
-    <link rel="stylesheet" href="/assets/css/site.css">
-    <link rel="stylesheet" href="/assets/css/vitrine.css">
+    <link rel="stylesheet" href="/assets/css/site.css?v=20270101-2">
+    <link rel="stylesheet" href="/assets/css/vitrine.css?v=20270101-2">
     <link rel="stylesheet" href="/assets/css/loja.css">
+    <link rel="stylesheet" href="/assets/css/tipografia.css">
 </head>
 <body class="site-shell legacy-page">
 
@@ -1497,8 +1496,8 @@
                     <p class="drop-tag">LANÇAMENTO</p>
                     <h1 id="collab-title" class="display drop-title">Cejera<span class="paint-cross"><span class="visually-hidden"> × </span><svg aria-hidden="true" viewBox="0 0 96 93" fill="currentColor"><path d="M4 11 10 13 7 8 19 4 29 14 47 33 76 3 73 10 88 0 84 9 94 7 85 20 59 46 87 80 77 74 84 86 76 82 77 89 62 77 46 59 17 88 20 81 6 91 12 80 2 83 14 69 35 46 9 18 18 25Z"/><path d="m12 62 21-18L18 60 1 74zm50-12 27 26-22-24zM29 73 52 50 36 69 22 82zM31 12l14 12-2 1zM67 20 85 3 68 23z"/></svg></span><br>Knuckles</h1>
                     <p>Da pista pra rua. Escolha a sua camiseta e confirme tamanho e frete pelo WhatsApp.</p>
-                    <a class="action action--outline" href="https://www.instagram.com/knuckles_music/" target="_blank" rel="noopener noreferrer" aria-label="Instagram do Knuckles, @knuckles.music">
-                        <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/cejera-brands-v2.svg#instagram"></use></svg> @knuckles.music
+                    <a class="action action--outline" href="https://www.instagram.com/knuckles_music/" target="_blank" rel="noopener noreferrer" aria-label="Instagram do Knuckles, @knuckles_music">
+                        <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/cejera-brands-v2.svg#instagram"></use></svg> @knuckles_music
                     </a>
                 </div>
                 <article class="tee" id="glitter-off-white">
@@ -2154,6 +2153,6 @@
             carouselControllers.forEach(({ syncAutoplay }) => syncAutoplay());
         });
     </script>
-    <script src="/assets/js/site.js" defer></script>
+    <script src="/assets/js/site.js?v=20270101-2" defer></script>
 </body>
 </html>
